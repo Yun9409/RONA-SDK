@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hello RONA</title>
+  <style>
+    :root {
+      --bg: #f4f9fd;
+      --card: rgba(255, 255, 255, 0.85);
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #29b6f6;
+      --border: rgba(30, 41, 59, 0.1);
+    }
+    html.dark {
+      --bg: #0f1117;
+      --card: rgba(24, 27, 36, 0.85);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f472b6;
+      --border: rgba(241, 245, 249, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .card {
+      max-width: 680px;
+      margin: 0 auto 14px;
+      padding: 16px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    h1 { margin: 0 0 6px; font-size: 18px; }
+    p { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+    textarea {
+      width: 100%;
+      min-height: 74px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      margin-bottom: 10px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+    }
+    button.ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    pre {
+      white-space: pre-wrap;
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 12px 0 0;
+    }
+    img { max-width: 100%; border-radius: 14px; margin-top: 12px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Hello RONA SDK</h1>
+    <p id="hostMeta">호스트 연결 확인 중...</p>
+    <textarea id="prompt">RONA 미니앱 SDK 연결이 성공했는지 한 문장으로 인사해 주세요.</textarea>
+    <div class="row">
+      <button id="btnStream">LLM 스트리밍</button>
+      <button id="btnAbort" class="ghost">중단</button>
+      <button id="btnImage" class="ghost">이미지 생성</button>
+      <button id="btnPick" class="ghost">갤러리 선택</button>
+    </div>
+    <pre id="out"></pre>
+    <img id="preview" alt="" hidden />
+  </div>
+
+  <script>
+    const out = document.getElementById('out');
+    const hostMeta = document.getElementById('hostMeta');
+    const promptEl = document.getElementById('prompt');
+    const preview = document.getElementById('preview');
+    let activeStream = null;
+    let activeImgCtrl = null;
+
+    function applyTheme(theme) {
+      document.documentElement.classList.toggle('dark', theme === 'dark');
+    }
+
+    async function init() {
+      if (!window.rona) {
+        hostMeta.textContent = 'window.rona가 감지되지 않았습니다.';
+        return;
+      }
+      const info = await window.rona.info.get();
+      applyTheme(info.theme);
+      window.rona.ui.onThemeChange(applyTheme);
+      hostMeta.textContent = `SDK v${info.sdkVersion} · ${info.platform} · ${info.theme} (${info.extensionId})`;
+      const saved = await window.rona.storage.get('lastPrompt');
+      if (typeof saved === 'string' && saved) promptEl.value = saved;
+    }
+
+    document.getElementById('btnStream').onclick = async () => {
+      if (!window.rona) return;
+      const text = promptEl.value.trim();
+      await window.rona.storage.set('lastPrompt', text);
+      out.textContent = '응답 생성 중...\n';
+      activeStream = window.rona.llm.stream({
+        messages: [{ role: 'user', content: text }]
+      });
+      try {
+        for await (const chunk of activeStream) {
+          out.textContent = chunk.text;
+        }
+        const final = await activeStream.result;
+        out.textContent = final.text;
+        await window.rona.ui.toast('응답 완료', { tone: 'success' });
+      } catch (err) {
+        out.textContent = `중단 또는 오류: ${err.message}`;
+      } finally {
+        activeStream = null;
+      }
+    };
+
+    document.getElementById('btnAbort').onclick = () => {
+      if (activeStream) activeStream.abort();
+      if (activeImgCtrl) activeImgCtrl.abort();
+    };
+
+    document.getElementById('btnImage').onclick = async () => {
+      if (!window.rona) return;
+      activeImgCtrl = new AbortController();
+      out.textContent = '이미지 생성 중...';
+      try {
+        const res = await window.rona.images.generate({
+          prompt: promptEl.value.trim() || '1girl, sky blue ribbon, anime illustration',
+          width: 768,
+          height: 768,
+          saveToGallery: true,
+          signal: activeImgCtrl.signal,
+          onProgress: (p) => {
+            out.textContent = `${p.phase} (${p.step ?? 0}/${p.totalSteps ?? '?'})`;
+            if (p.previewDataUrl) {
+              preview.src = p.previewDataUrl;
+              preview.hidden = false;
+            }
+          }
+        });
+        preview.src = res.dataUrl;
+        preview.hidden = false;
+        out.textContent = `완료 · seed ${res.seed} (${res.backend})`;
+      } catch (err) {
+        out.textContent = `이미지 생성 중단/오류: ${err.message}`;
+      } finally {
+        activeImgCtrl = null;
+      }
+    };
+
+    document.getElementById('btnPick').onclick = async () => {
+      if (!window.rona) return;
+      const item = await window.rona.gallery.pick({ title: '이미지 선택' });
+      if (item && item.dataUrl) {
+        preview.src = item.dataUrl;
+        preview.hidden = false;
+        out.textContent = `선택됨: ${item.prompt || item.id}`;
+      }
+    };
+
+    init();
+  </script>
+</body>
+</html>

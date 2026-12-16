@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0",
+  "id": "hello-rona",
+  "name": "Hello RONA",
+  "version": "1.0.0",
+  "tagline": "RONA SDK LLM · Image · Gallery · Storage Starter",
+  "author": "RONA Developer",
+  "entry": "index.html",
+  "accent": "#29B6F6",
+  "permissions": ["llm", "images", "gallery", "ui"]
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RONA IPC Demo</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f1117;
+      color: #f1f5f9;
+    }
+    .panel {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px;
+      border-radius: 18px;
+      background: #181b24;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 13px;
+      background: #f472b6;
+      color: #1f0714;
+      font-weight: 700;
+      cursor: pointer;
+      margin-right: 6px;
+    }
+    pre {
+      background: #0b0d12;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h2>RONA Inter-App Bus · IPC · Registry</h2>
+    <div>
+      <button id="btnEmit">Bus 이벤트 발행</button>
+      <button id="btnList">등록된 프로바이더 조회</button>
+      <button id="btnShared">공유 스토리지 쓰기</button>
+    </div>
+    <pre id="log"></pre>
+  </div>
+
+  <script>
+    const log = document.getElementById('log');
+    function append(line) {
+      log.textContent = `${new Date().toLocaleTimeString()} ${line}\n` + log.textContent;
+    }
+
+    async function boot() {
+      if (!window.rona) {
+        append('window.rona unavailable');
+        return;
+      }
+
+      // 1. Register direct IPC method
+      window.rona.ipc.handle('ping', (params, ctx) => ({
+        pong: true,
+        from: ctx.senderId,
+        received: params
+      }));
+
+      // 2. Register dynamic service provider
+      await window.rona.registry.registerProvider(
+        {
+          id: 'demo.echo',
+          capability: 'text.transform',
+          name: 'Demo Echo Service',
+          version: '1.0.0'
+        },
+        (params, ctx) => ({
+          echoedBy: window.rona.extensionId,
+          caller: ctx.senderId,
+          params
+        })
+      );
+
+      // 3. Subscribe to global bus
+      window.rona.bus.on('demo:ping', (ev) => {
+        append(`[BUS] ${ev.senderId} -> ${JSON.stringify(ev.payload)}`);
+      });
+
+      append('IPC, Service Provider, and Bus listener ready.');
+    }
+
+    document.getElementById('btnEmit').onclick = async () => {
+      await window.rona.bus.emit('demo:ping', { hello: 'RONA', ts: Date.now() });
+    };
+
+    document.getElementById('btnList').onclick = async () => {
+      const list = await window.rona.registry.listProviders();
+      append(`[PROVIDERS] ${JSON.stringify(list)}`);
+    };
+
+    document.getElementById('btnShared').onclick = async () => {
+      await window.rona.storage.set('sharedGreeting', 'Hello from IPC Demo', { scope: 'shared' });
+      const val = await window.rona.storage.get('sharedGreeting', { scope: 'shared' });
+      append(`[SHARED KV] ${val}`);
+    };
+
+    boot();
+  </script>
+</body>
+</html>

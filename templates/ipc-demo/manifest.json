@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ipc-demo",
+  "name": "RONA IPC & Bus Demo",
+  "version": "1.0.0",
+  "tagline": "Mini-App Pub/Sub Bus, Direct IPC, and Service Registry Example",
+  "author": "RONA Developer",
+  "entry": "index.html",
+  "accent": "#F472B6",
+  "permissions": ["ipc", "storage.shared", "ui"],
+  "providers": [
+    {
+      "id": "demo.echo",
+      "capability": "text.transform",
+      "name": "Demo Echo Service",
+      "description": "Echoes and timestamps payloads from other mini-apps",
+      "version": "1.0.0"
+    }
+  ]
+}
