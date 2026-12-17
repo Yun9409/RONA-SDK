@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-17T05:51:00Z",
+  "updatedAt": "2026-12-17T08:38:00Z",
   "modules": [
     {
       "id": "rona-mod-encoding",
@@ -43,6 +43,20 @@
       "downloadUrl": "https://github.com/Yun9409/rona-mod-lana/releases/download/v1.0.0/rona-mod-lana-v1.0.0.zip",
       "minBridgeVersion": "1.2.0",
       "updatedAt": "2026-12-17T05:50:39Z"
+    },
+    {
+      "id": "rona-mod-media",
+      "name": "미디어",
+      "description": "비공개 ZIP 미디어 보관함 · LibVLC 60fps 제스처 플레이어 · SenseVoice + TranslateGemma 실시간 한글 자막 모듈",
+      "icon": "film",
+      "accent": "#F43F5E",
+      "slot": "media-player",
+      "mode": "slot-override",
+      "repo": "Yun9409/rona-mod-media",
+      "latestVersion": "1.0.0",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-media/releases/download/v1.0.0/rona-mod-media-v1.0.0.zip",
+      "minBridgeVersion": "1.2.0",
+      "updatedAt": "2026-12-17T08:38:00Z"
     }
   ]
 }
