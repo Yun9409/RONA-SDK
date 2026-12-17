@@ -209,6 +209,9 @@ export interface RonaSdStudioSnapshot {
   offloadParamsToCpu?: string;
   keepClipOnCpu?: string;
   keepVaeOnCpu?: string;
+  hexagonDevices?: string;
+  detectedHtpDevices?: string[];
+  hasHexagon?: boolean;
 }
 
 export interface RonaTagSuggestion {
