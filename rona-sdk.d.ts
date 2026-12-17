@@ -141,6 +141,9 @@ export interface RonaImageGenerateRequest {
   sampler?: string;
   scheduler?: string;
   clipSkip?: number;
+  vaeTileSize?: number;
+  promptPrefixId?: string;
+  promptPrefixText?: string;
   loras?: RonaLoraInput[];
   initImageDataUrl?: string;
   denoisingStrength?: number;
@@ -189,6 +192,9 @@ export interface RonaSdStudioSnapshot {
   imageBackend: string;
   selectedModelId: string;
   sdModelName: string;
+  prompt?: string;
+  promptPrefixId?: string;
+  promptPrefixText?: string;
   width: number;
   height: number;
   steps: number;
@@ -196,6 +202,8 @@ export interface RonaSdStudioSnapshot {
   sampler: string;
   scheduler: string;
   seed: number;
+  clipSkip?: number;
+  vaeTileSize?: number;
   negativePrompt: string;
   denoisingStrength: number;
   activeLoras: RonaLoraInput[];
@@ -224,6 +232,7 @@ export interface RonaTagSuggestion {
 export interface RonaGalleryItem {
   id: string;
   dataUrl: string;
+  thumbnailDataUrl?: string;
   mediaType: 'image' | 'video';
   prompt: string;
   negativePrompt?: string;
@@ -498,9 +507,16 @@ export interface RonaSdk {
         extractedBaseModel?: string;
       }>;
     }>;
-    selectSdModel: (modelId: string) => Promise<RonaSdStudioSnapshot>;
+    selectSdModel: (
+      modelId: string,
+      currentWorkState?: Record<string, unknown>
+    ) => Promise<RonaSdStudioSnapshot>;
     saveSdModel: (model: Record<string, unknown>) => Promise<RonaSdStudioSnapshot>;
     deleteSdModel: (modelId: string, deleteVaultFile?: boolean) => Promise<RonaSdStudioSnapshot>;
+    openSdModelConfig?: (opts?: {
+      modelId?: string;
+      isNew?: boolean;
+    }) => Promise<RonaSdStudioSnapshot | null>;
     saveLoraMeta: (
       key: string,
       meta: { triggerWords?: string[]; preferredWeight?: number; baseModel?: string }
