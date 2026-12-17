@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "id": "rona-mod-starter",
+  "name": "RONA 스타터 모듈",
+  "version": "1.0.0",
+  "description": "Yun9409/RONA-SDK 표준 스타터 템플릿으로 제작된 독립 OTA 모듈",
+  "icon": "sparkles",
+  "accent": "#29B6F6",
+  "entry": "index.html",
+  "mode": "workspace-tile",
+  "repo": "Yun9409/rona-mod-starter",
+  "minBridgeVersion": "1.2.0",
+  "permissions": ["llm", "storage.shared", "ui"]
+}
