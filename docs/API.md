@@ -65,3 +65,17 @@ RONA loads mini-apps from `.zip` archives containing a `manifest.json` (or `inde
 - `rona.bus.emit(topic, payload?)` & `rona.bus.on(topic, handler)` — Global Pub/Sub across host and mounted mini-apps (`'*'` wildcard supported).
 - `rona.ipc.handle(method, handler)` & `rona.ipc.call(targetExtensionId, method, params?, opts?)` — Targeted request/reply RPC between mini-apps.
 - `rona.registry.registerProvider(service, handler?)`, `listProviders(capability?)`, `invokeProvider(providerId, params?, opts?)` — Dynamic capability discovery and invocation across extensions.
+
+## 3. Server 백엔드 (SDK v1.2.1)
+
+PC에서 실행하는 `rona-pc-server`에 LLM과 이미지 생성을 맡기는 `server` 실행 백엔드가 추가되었습니다. 브리지 버전(`1.2.0`)은 그대로이며 모든 항목은 선택(optional)입니다.
+
+- `RonaLlmChatRequest.runtime`, `RonaLlmVisionRequest.runtime`: `'server'` 추가
+- `RonaImageGenerateRequest.backend`: `'server'` 추가
+- `RonaImageGenerateRequest`: `serverModelId`, `serverVaeId`, `serverClipLId`, `serverClipGId`, `serverT5xxlId`, `serverLlmEncoderId`
+- `RonaSdStudioSnapshot`: `serverBaseUrl`, `serverSelected*`, `serverModels`, `serverStatus`
+- `rona.models.listServerModels({ rescan? })`: 서버의 `GET /api/models` 결과(`RonaServerModelsCatalog`)
+- `rona.models.getServerStatus()`: GPU·CUDA·VRAM·모델 수·엔진 상태(`RonaServerStatusSnapshot`)
+- `rona.models.unloadServerEngine()`: 서버의 LLM·이미지 엔진을 모두 종료하고 VRAM 반환
+
+이미지 생성 단계 표시는 `LLM 종료 중` → `이미지 모델 로드 중` → `생성 중` → `메모리 정리 중` 순서로 `onProgress.phase` 에 전달됩니다.
