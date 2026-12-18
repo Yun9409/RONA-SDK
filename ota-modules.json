@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-18T01:27:00Z",
+  "updatedAt": "2026-12-18T05:00:00Z",
   "modules": [
     {
       "id": "rona-mod-encoding",
@@ -11,52 +11,52 @@
       "slot": "encoding-fix",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-encoding",
-      "latestVersion": "1.0.1",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-encoding/releases/download/v1.0.1/rona-mod-encoding-v1.0.1.zip",
+      "latestVersion": "1.0.2",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-encoding/releases/download/v1.0.2/rona-mod-encoding-v1.0.2.zip",
       "minBridgeVersion": "1.2.0",
-      "updatedAt": "2026-12-18T01:27:00Z"
+      "updatedAt": "2026-12-18T05:00:00Z"
     },
     {
       "id": "rona-mod-game",
       "name": "게임",
-      "description": "RPG Maker/웹 게임 플레이어, 실시간 AI 대사·화면 번역, 치트 및 GameNative PC 런처 모듈",
+      "description": "RPG Maker/웹 게임 플레이어, 실시간 AI 대사·화면 번역, 치트 및 Windows PC 런처 모듈",
       "icon": "gamepad",
       "accent": "#22C55E",
       "slot": "game-player",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-game",
-      "latestVersion": "1.0.1",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-game/releases/download/v1.0.1/rona-mod-game-v1.0.1.zip",
+      "latestVersion": "1.0.2",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-game/releases/download/v1.0.2/rona-mod-game-v1.0.2.zip",
       "minBridgeVersion": "1.2.0",
-      "updatedAt": "2026-12-18T01:27:00Z"
+      "updatedAt": "2026-12-18T05:00:00Z"
     },
     {
       "id": "rona-mod-lana",
       "name": "Lana",
-      "description": "Lana 3탭 이미지 생성 스튜디오 · 프리셋 · LoRA · 모델 피커 · 소요 시간 제어 모듈",
+      "description": "Lana 이미지 생성 스튜디오 · 프리셋 · LoRA · 이미지 검색 모듈",
       "icon": "sparkles",
       "accent": "#29B6F6",
       "slot": "lana",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-lana",
-      "latestVersion": "1.0.8",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-lana/releases/download/v1.0.8/rona-mod-lana-v1.0.8.zip",
+      "latestVersion": "1.0.9",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-lana/releases/download/v1.0.9/rona-mod-lana-v1.0.9.zip",
       "minBridgeVersion": "1.2.0",
-      "updatedAt": "2026-12-18T01:27:00Z"
+      "updatedAt": "2026-12-18T05:00:00Z"
     },
     {
       "id": "rona-mod-media",
       "name": "미디어",
-      "description": "오프라인 미디어 보관함 · 제스처 플레이어 · 실시간 한글 자막 모듈",
+      "description": "오프라인 미디어 보관함 · 제스처 플레이어 · 장면 찾기 · 실시간 한글 자막 모듈",
       "icon": "film",
       "accent": "#F43F5E",
       "slot": "media-player",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-media",
-      "latestVersion": "1.0.2",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-media/releases/download/v1.0.2/rona-mod-media-v1.0.2.zip",
+      "latestVersion": "1.0.3",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-media/releases/download/v1.0.3/rona-mod-media-v1.0.3.zip",
       "minBridgeVersion": "1.2.0",
-      "updatedAt": "2026-12-18T01:27:00Z"
+      "updatedAt": "2026-12-18T05:00:00Z"
     }
   ]
 }

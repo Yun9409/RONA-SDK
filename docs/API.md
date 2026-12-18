@@ -1,4 +1,4 @@
-# RONA SDK v1.0.0 API Reference
+# RONA SDK v1.2.0 API Reference
 
 ## 1. Packaging & Manifest (`manifest.json`)
 
@@ -21,7 +21,7 @@ RONA loads mini-apps from `.zip` archives containing a `manifest.json` (or `inde
 ## 2. `window.rona` Namespaces
 
 ### `rona.info`
-- `rona.info.get(): Promise<RonaHostInfo>` — Returns `{ appName: 'RONA', sdkVersion: '1.0.0', platform, theme, themeMode, language, extensionId, capabilities, launchPayload }`.
+- `rona.info.get(): Promise<RonaHostInfo>` — Returns `{ appName: 'RONA', sdkVersion: '1.2.0', bridgeVersion: '1.2.0', platform, theme, themeMode, language, extensionId, capabilities, launchPayload }`.
 
 ### `rona.llm`
 - `rona.llm.chat(req)` — Single-turn or multi-turn completion across `llama.cpp` (GGUF), `LiteRT-LM`, `AICore`, or Remote APIs. Supports `AbortSignal` and `jsonSchema`.

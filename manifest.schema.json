@@ -63,8 +63,8 @@
     },
     "slot": {
       "type": "string",
-      "enum": ["encoding-fix", "game-player", "lana"],
-      "description": "Target built-in slot when mode is 'slot-override'."
+      "enum": ["encoding-fix", "game-player", "lana", "media-player"],
+      "description": "Target module slot when mode is 'slot-override'."
     },
     "repo": {
       "type": "string",
@@ -93,7 +93,8 @@
           "ipc",
           "fs",
           "encoding",
-          "games"
+          "games",
+          "media"
         ]
       }
     },
