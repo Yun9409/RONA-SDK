@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-19T15:45:00Z",
+  "updatedAt": "2026-12-19T16:10:00Z",
   "modules": [
     {
       "id": "rona-mod-encoding",
@@ -33,16 +33,16 @@
     {
       "id": "rona-mod-lana",
       "name": "Lana",
-      "description": "Lana 이미지·영상 생성 스튜디오 · 로컬 영상 모델 · 추천 모델 · 사양 경고 제어 모듈",
+      "description": "Lana 이미지·영상 생성 스튜디오 · 로컬/PC 실제 영상 생성·재생·I2V 프레이밍 모듈",
       "icon": "sparkles",
       "accent": "#29B6F6",
       "slot": "lana",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-lana",
-      "latestVersion": "1.1.4",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-lana/releases/download/v1.1.4/rona-mod-lana-v1.1.4.zip",
+      "latestVersion": "1.1.5",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-lana/releases/download/v1.1.5/rona-mod-lana-v1.1.5.zip",
       "minBridgeVersion": "1.2.0",
-      "updatedAt": "2026-12-19T15:45:00Z"
+      "updatedAt": "2026-12-19T16:10:00Z"
     },
     {
       "id": "rona-mod-media",
