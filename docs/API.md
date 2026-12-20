@@ -1,4 +1,4 @@
-# RONA SDK v1.2.0 API Reference
+# RONA SDK v1.2.1 API Reference
 
 ## 1. Packaging & Manifest (`manifest.json`)
 
@@ -13,6 +13,7 @@ RONA loads mini-apps from `.zip` archives containing a `manifest.json` (or `inde
   "version": "1.0.0",
   "tagline": "Short subtitle shown in RONA deck",
   "entry": "index.html",
+  "mode": "workspace-tile",
   "accent": "#29B6F6",
   "permissions": ["llm", "images", "gallery", "ui"]
 }
@@ -21,7 +22,7 @@ RONA loads mini-apps from `.zip` archives containing a `manifest.json` (or `inde
 ## 2. `window.rona` Namespaces
 
 ### `rona.info`
-- `rona.info.get(): Promise<RonaHostInfo>` — Returns `{ appName: 'RONA', sdkVersion: '1.2.0', bridgeVersion: '1.2.0', platform, theme, themeMode, language, extensionId, capabilities, launchPayload }`.
+- `rona.info.get(): Promise<RonaHostInfo>` — Returns `{ appName: 'RONA', sdkVersion: '1.2.1', bridgeVersion: '1.2.0', platform, theme, themeMode, language, extensionId, capabilities, launchPayload }`.
 
 ### `rona.llm`
 - `rona.llm.chat(req)` — Single-turn or multi-turn completion across `llama.cpp` (GGUF), `LiteRT-LM`, `AICore`, or Remote APIs. Supports `AbortSignal` and `jsonSchema`.
@@ -30,8 +31,15 @@ RONA loads mini-apps from `.zip` archives containing a `manifest.json` (or `inde
 - `rona.llm.abort(requestId?)` — Cancels a specific request or all active requests from this extension.
 
 ### `rona.images`
-- `rona.images.generate(req)` — Runs image generation against Lana (`sd`), `comfyui`, `forge`, `novelai`, `openrouter`, or `custom_api`. Supports `onProgress`, `signal`, and `saveToGallery`.
+- `rona.images.generate(req)` — Runs image generation against Lana (`sd`), `comfyui`, `forge`, `novelai`, `openrouter`, `server`, or `custom_api`. Supports `onProgress`, `signal`, and `saveToGallery`.
+- `rona.images.cancel()` — Cancels the active image generation job.
 - `rona.images.listBackends()` — Lists image backends and registered Lana models.
+
+### `rona.videos?` (Optional Namespace)
+Optional namespace for local, PC server, or external API video generation (`T2V` / `I2V`). Check `window.rona.videos` before calling.
+- `rona.videos.getCapabilities(): Promise<RonaVideoCapabilitiesSnapshot>` — Returns backend availability (`local`, `server`, `external_api`), detected/available models, and recommended video model metadata (`recommendedModels`).
+- `rona.videos.generate(req: RonaVideoGenerateRequest): Promise<RonaVideoGenerateResponse>` — Generates a video with `{ mode, inputMode, prompt, negativePrompt?, modelPreset?, width, height, durationSec, fps, targetFrames?, steps?, cfgScale?, seed?, initImageDataUrl?, framing?, externalApi?, signal?, onProgress? }` and returns video URL, dimensions, timing breakdown (`stageTimings`), and saved gallery metadata.
+- `rona.videos.cancel(): Promise<void>` — Cancels the active video generation job.
 
 ### `rona.gallery`
 - `rona.gallery.list(opts?)` — Reads items from RONA's unified gallery (`limit`, `offset`).
@@ -47,6 +55,32 @@ RONA loads mini-apps from `.zip` archives containing a `manifest.json` (or `inde
 ### `rona.characters` & `rona.models`
 - `rona.characters.list()` / `get(id)` / `getActiveChat()`
 - `rona.models.list()` / `getStatus()`
+
+### `rona.fs` (Requires `"fs"` permission)
+Native filesystem mojibake inspection/repair and Android storage permission helpers.
+- `rona.fs.pickAndPreviewMojibake(opts: { sourceCharset: string }): Promise<RonaMojibakeRepairResult>` — Opens a folder picker and previews broken filename recovery without modifying files.
+- `rona.fs.repairMojibakeFolder(opts: { path: string; sourceCharset: string; dryRun?: boolean }): Promise<RonaMojibakeRepairResult>` — Scans and repairs mojibake filenames inside `path` (or previews when `dryRun: true`).
+- `rona.fs.requestStoragePermission(): Promise<{ granted: boolean; openedSettings?: boolean }>` — Requests Android external storage access permission.
+- `rona.fs.hasStoragePermission(): Promise<boolean>` — Checks whether external storage access permission is currently granted.
+
+### `rona.encoding` (Requires `"encoding"` permission)
+Locale profile configuration and text mojibake restoration helpers.
+- `rona.encoding.getConfig(): Promise<RonaLocaleConfig>` — Reads the current locale/encoding profile configuration and per-game overrides.
+- `rona.encoding.saveConfig(config: RonaLocaleConfig): Promise<RonaLocaleConfig>` — Persists updated locale/encoding settings.
+- `rona.encoding.repairText(opts: { text: string; sourceCharset: RonaLocaleCharset }): Promise<{ before: string; after: string; changed: boolean }>` — Restores mojibake text encoded in `MS932`, `GBK`, `Big5`, `EUC-KR`, or `UTF-8`.
+- `rona.encoding.listGames(): Promise<RonaGameEntry[]>` — Lists registered games for per-game locale override mapping.
+
+### `rona.games` (Requires `"games"` permission)
+Game library management, ZIP/folder import, runtime bridge, live session control, and in-game translation.
+- Library & Import: `list(): Promise<RonaGameEntry[]>`, `saveLibrary(games: RonaGameEntry[]): Promise<void>`, `getPrefs(): Promise<Record<string, unknown>>`, `savePrefs(patch: Record<string, unknown>): Promise<Record<string, unknown>>`, `pickFolder(): Promise<RonaGameEntry | null>`, `importZip(opts?: { charset?: string }): Promise<RonaGameEntry | null>`, `scanDevice(): Promise<{ games: RonaGameEntry[]; addedCount: number; hasAllFilesAccess: boolean }>`, `registerPath(path: string): Promise<RonaGameEntry>`, `remove(id: string): Promise<{ ok: boolean }>`.
+- PC Runtime & Container: `getPcRuntimeStatus(): Promise<RonaPcRuntimeInfo | null>`, `installPcRuntime()`, `openPcRuntimeApp(opts?: { packageName?: string; startOverlay?: boolean })`, `uninstallPcRuntime(packageName: string)`, `startPcImeOverlay(opts?: { stop?: boolean })`, `requestPcImeOverlayPermission()`, `launchPcGame(opts: Record<string, unknown>)`, `updatePcGameConfig(opts: Record<string, unknown>): Promise<RonaGameEntry>`, `readPcGameLaunchLog(opts: { exePath?: string; rootPath?: string })`.
+- Session & Translation: `startSession(opts: { gameId: string; directTouch?: boolean; orientation?: 'landscape' | 'portrait' | 'auto' })`, `stopSession()`, `setSessionLayout(opts: { directTouch?: boolean; topInsetPx?: number; bottomInsetPx?: number; orientation?: 'landscape' | 'portrait' | 'auto'; immersive?: boolean })`, `sendSessionCommand(payload: Record<string, unknown>)`, `translateDialogue(opts: { speaker?: string; text: string; choices?: string[]; targetLang?: string })`, `translateScreen(opts: { imageDataUrl: string; targetLang?: string })`.
+
+### `rona.media` (Requires `"media"` permission)
+Offline media vault management, ZIP/file import, LibVLC playback, playlists, real-time Korean subtitles, and optional scene search.
+- Vault & Import: `listVault(): Promise<{ items: RonaMediaVaultItem[]; vaultPath: string; legacyVaultPath?: string }>`, `importZip(opts?: { charset?: string; signal?: AbortSignal }): Promise<RonaMediaImportZipResult | null>`, `pickFiles(opts?: { multiple?: boolean; title?: string }): Promise<{ item: RonaMediaVaultItem; importedCount: number } | null>`, `deleteItem(id: string): Promise<{ ok: boolean }>`, `deleteSourceZip(opts: { sourceZipToken?: string; sourceZipPath?: string }): Promise<{ ok: boolean; deleted: boolean; message: string }>`, `getStreamUrl(opts: { itemId: string; trackIndex?: number; relPath?: string })`.
+- Playback & Playlists: `openPlayer(opts: { itemId?: string; trackIndex?: number; playlistId?: string; startPositionMs?: number; backgroundPlay?: boolean; koSubtitle?: boolean })`, `openExternalPlayer(opts: { itemId: string; trackIndex?: number; relPath?: string })`, `getPlaybackState(): Promise<RonaMediaPlaybackState>`, `controlPlayback(opts: { action: 'play' | 'pause' | 'toggle' | 'seek_delta' | 'next' | 'prev' | 'stop'; deltaMs?: number }): Promise<RonaMediaPlaybackState>`, `getPlaylists(): Promise<RonaMediaPlaylist[]>`, `savePlaylists(playlists: RonaMediaPlaylist[]): Promise<RonaMediaPlaylist[]>`.
+- Settings, Subtitles & Scene Search: `getSettings(): Promise<RonaMediaSettings>`, `saveSettings(patch: Partial<RonaMediaSettings>): Promise<RonaMediaSettings>`, `getSubtitleStatus(): Promise<RonaMediaSubtitleEngineStatus>`, `downloadAsrModel(opts?: { signal?: AbortSignal; onProgress?: (progress: { phase: string; percent: number; downloadedMB?: number; totalMB?: number }) => void }): Promise<RonaMediaSubtitleEngineStatus>`, `clearSubtitleCache(opts: { itemId: string; trackIndex?: number }): Promise<{ ok: boolean; deletedCount: number }>`, `searchScenes?(opts: { itemId?: string; trackIndex?: number; query: string; topK?: number })`, `getEmbeddingStatus?(): Promise<RonaEmbeddingStatus>`.
 
 ### `rona.audio`
 - `rona.audio.speak(text, opts?)`, `stopSpeaking()`, `listVoices(locale?)`, `listen(opts?)` — Uses Android on-device ML Kit TTS/STT when available, falling back cleanly to Web Speech APIs.

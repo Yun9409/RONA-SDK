@@ -6,6 +6,7 @@
   "tagline": "RONA SDK LLM · Image · Gallery · Storage Starter",
   "author": "RONA Developer",
   "entry": "index.html",
+  "mode": "workspace-tile",
   "accent": "#29B6F6",
   "permissions": ["llm", "images", "gallery", "ui"]
 }

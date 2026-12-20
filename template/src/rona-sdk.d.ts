@@ -242,16 +242,56 @@ export interface RonaVideoBackendCapability {
   status: 'not_connected' | 'model_missing' | 'preparing' | 'ready';
   message: string;
   detectedModels?: string[];
+  missingComponents?: string[];
+  availableModels?: Array<{
+    id: string;
+    name: string;
+    modelKey?: string;
+    ready: boolean;
+    missingComponents?: string[];
+  }>;
+}
+
+export interface RonaVideoRecommendedModel {
+  id: string;
+  repoId: string;
+  modelKey: 'neodragon' | 'wan22_5b' | 'wan22_14b' | 'minimax_h3';
+  title: string;
+  searchQuery: string;
+  taskBadge: 'T2V+I2V' | 'I2V' | 'T2V' | 'V2V' | '영상+오디오';
+  pipelineTags: Array<'text-to-video' | 'image-to-video' | 'video-to-video'>;
+  envBadge: string;
+  envTier: 'mobile_local' | 'pc_high_spec';
+  isGguf: boolean;
+  approxSizeLabel: string;
+  summary: string;
+  specCaution: string;
 }
 
 export interface RonaVideoCapabilitiesSnapshot {
   backends: RonaVideoBackendCapability[];
+  recommendedModels?: RonaVideoRecommendedModel[];
 }
 
 export interface RonaVideoProgress {
   phase: string;
   percent?: number;
+  step?: number;
+  totalSteps?: number;
+  stage?: string;
+  previewDataUrl?: string;
   elapsedMs?: number;
+  chunkIndex?: number;
+  totalChunks?: number;
+  framesDone?: number;
+  targetFrames?: number;
+  stageTimings?: {
+    teMs?: number;
+    ditMs?: number;
+    vaeMs?: number;
+    encodeMs?: number;
+    totalMs?: number;
+  };
 }
 
 export interface RonaVideoGenerateRequest {
@@ -264,6 +304,7 @@ export interface RonaVideoGenerateRequest {
   height: number;
   durationSec: number;
   fps: number;
+  targetFrames?: number;
   steps?: number;
   cfgScale?: number;
   seed?: number;
@@ -277,13 +318,33 @@ export interface RonaVideoGenerateRequest {
 export interface RonaVideoGenerateResponse {
   ok: boolean;
   ready: boolean;
-  status: 'not_connected' | 'model_missing' | 'preparing' | 'done' | 'error';
+  status: 'not_connected' | 'model_missing' | 'preparing' | 'done' | 'error' | 'cancelled';
   mode: RonaVideoExecutionMode;
   message: string;
   videoUrl?: string;
+  mimeType?: string;
+  width?: number;
+  height?: number;
+  internalWidth?: number;
+  internalHeight?: number;
+  fps?: number;
+  frameCount?: number;
+  chunks?: number;
+  durationSec?: number;
+  elapsedSec?: number;
+  nativePath?: string;
+  fileName?: string;
+  galleryItemId?: string;
   seed?: number;
   model?: string;
   elapsedMs?: number;
+  stageTimings?: {
+    teMs?: number;
+    ditMs?: number;
+    vaeMs?: number;
+    encodeMs?: number;
+    totalMs?: number;
+  };
 }
 
 export type RonaServerModelCategory =
@@ -598,6 +659,10 @@ export interface RonaGalleryItem {
 
 export interface RonaGallerySaveInput {
   dataUrl: string;
+  mediaType?: 'image' | 'video';
+  nativePath?: string;
+  mimeType?: string;
+  fileName?: string;
   prompt?: string;
   negativePrompt?: string;
   model?: string;
@@ -897,7 +962,12 @@ export interface RonaSdk {
     stopSdEngine: () => Promise<void>;
     getSdLogs?: (opts?: { includeLogs?: boolean; maxLogLines?: number }) => Promise<RonaSdLogsSnapshot>;
     readLastSdLog?: () => Promise<RonaSdLastRunLog>;
-    openModelHub: (ctx?: { tab?: string; mode?: string; hfFilter?: string }) => Promise<void>;
+    openModelHub: (ctx?: {
+      tab?: string;
+      mode?: string;
+      hfFilter?: string;
+      query?: string;
+    }) => Promise<void>;
     /** PC 서버(`server`) 모델 목록. `rescan` 이 true 면 폴더를 다시 읽습니다. */
     listServerModels?: (opts?: { rescan?: boolean }) => Promise<RonaServerModelsCatalog>;
     getServerStatus?: () => Promise<RonaServerStatusSnapshot>;

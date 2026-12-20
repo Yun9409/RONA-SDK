@@ -6,6 +6,7 @@
   "tagline": "Mini-App Pub/Sub Bus, Direct IPC, and Service Registry Example",
   "author": "RONA Developer",
   "entry": "index.html",
+  "mode": "workspace-tile",
   "accent": "#F472B6",
   "permissions": ["ipc", "storage.shared", "ui"],
   "providers": [
