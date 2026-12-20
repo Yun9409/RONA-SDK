@@ -283,6 +283,8 @@ export interface RonaVideoProgress {
   elapsedMs?: number;
   chunkIndex?: number;
   totalChunks?: number;
+  framesDone?: number;
+  targetFrames?: number;
   stageTimings?: {
     teMs?: number;
     ditMs?: number;
@@ -323,6 +325,8 @@ export interface RonaVideoGenerateResponse {
   mimeType?: string;
   width?: number;
   height?: number;
+  internalWidth?: number;
+  internalHeight?: number;
   fps?: number;
   frameCount?: number;
   chunks?: number;
