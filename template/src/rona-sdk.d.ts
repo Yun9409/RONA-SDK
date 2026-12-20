@@ -505,6 +505,13 @@ export type RonaSubtitleTranslationEngine =
   | 'remote_api'
   | 'aicore';
 
+export interface RonaMediaStandaloneSubtitleEntry {
+  relPath: string;
+  fileName: string;
+  ext: string;
+  sizeBytes: number;
+}
+
 export interface RonaMediaTrackEntry {
   index: number;
   relPath: string;
@@ -517,6 +524,9 @@ export interface RonaMediaTrackEntry {
   height: number;
   hasKoSrt: boolean;
   koSrtPath?: string;
+  hasExternalSubtitle?: boolean;
+  matchedSubtitlePath?: string;
+  subtitles?: string[];
   embeddedSubCount?: number;
   resumePositionMs?: number;
 }
@@ -531,6 +541,11 @@ export interface RonaMediaVaultItem {
   trackCount: number;
   videoCount: number;
   audioCount: number;
+  subtitleCount?: number;
+  matchedSubtitleCount?: number;
+  standaloneSubtitleCount?: number;
+  hasExternalSubtitle?: boolean;
+  standaloneSubtitles?: RonaMediaStandaloneSubtitleEntry[];
   totalSizeBytes: number;
   durationSec: number;
   width: number;
@@ -547,6 +562,10 @@ export interface RonaMediaVaultItem {
 export interface RonaMediaImportZipResult {
   item: RonaMediaVaultItem;
   extractedCount: number;
+  mediaCount?: number;
+  subtitleCount?: number;
+  matchedSubtitleCount?: number;
+  standaloneSubtitleCount?: number;
   recoveredCharset: string;
   recommendDeleteSourceZip: boolean;
   recommendMessage: string;
