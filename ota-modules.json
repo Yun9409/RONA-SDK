@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-20T12:55:00Z",
+  "updatedAt": "2026-12-20T14:07:00Z",
   "modules": [
     {
       "id": "rona-mod-encoding",
@@ -33,16 +33,16 @@
     {
       "id": "rona-mod-lana",
       "name": "Lana",
-      "description": "Lana 이미지·영상 생성 스튜디오 · Neodragon LiteRT·Wan 2.2 로컬/PC 영상 생성·재생·I2V 프레이밍 모듈",
+      "description": "Lana 이미지 생성 스튜디오 · 로컬/PC 이미지 생성 · 프리셋 · LoRA · 모델 선택 모듈",
       "icon": "sparkles",
       "accent": "#29B6F6",
       "slot": "lana",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-lana",
-      "latestVersion": "1.1.11",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-lana/releases/download/v1.1.11/rona-mod-lana-v1.1.11.zip",
+      "latestVersion": "1.1.12",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-lana/releases/download/v1.1.12/rona-mod-lana-v1.1.12.zip",
       "minBridgeVersion": "1.2.0",
-      "updatedAt": "2026-12-20T12:55:00Z"
+      "updatedAt": "2026-12-20T14:07:00Z"
     },
     {
       "id": "rona-mod-media",
