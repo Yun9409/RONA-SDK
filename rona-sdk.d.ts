@@ -281,6 +281,15 @@ export interface RonaVideoProgress {
   stage?: string;
   previewDataUrl?: string;
   elapsedMs?: number;
+  chunkIndex?: number;
+  totalChunks?: number;
+  stageTimings?: {
+    teMs?: number;
+    ditMs?: number;
+    vaeMs?: number;
+    encodeMs?: number;
+    totalMs?: number;
+  };
 }
 
 export interface RonaVideoGenerateRequest {
@@ -293,6 +302,7 @@ export interface RonaVideoGenerateRequest {
   height: number;
   durationSec: number;
   fps: number;
+  targetFrames?: number;
   steps?: number;
   cfgScale?: number;
   seed?: number;
@@ -315,13 +325,22 @@ export interface RonaVideoGenerateResponse {
   height?: number;
   fps?: number;
   frameCount?: number;
+  chunks?: number;
   durationSec?: number;
+  elapsedSec?: number;
   nativePath?: string;
   fileName?: string;
   galleryItemId?: string;
   seed?: number;
   model?: string;
   elapsedMs?: number;
+  stageTimings?: {
+    teMs?: number;
+    ditMs?: number;
+    vaeMs?: number;
+    encodeMs?: number;
+    totalMs?: number;
+  };
 }
 
 export type RonaServerModelCategory =
