@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-22T13:05:00Z",
+  "updatedAt": "2026-12-22T13:48:00Z",
   "modules": [
     {
       "id": "rona-mod-encoding",
@@ -53,10 +53,10 @@
       "slot": "media-player",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-media",
-      "latestVersion": "1.0.7",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-media/releases/download/v1.0.7/rona-mod-media-v1.0.7.zip",
+      "latestVersion": "1.0.8",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-media/releases/download/v1.0.8/rona-mod-media-v1.0.8.zip",
       "minBridgeVersion": "1.2.0",
-      "updatedAt": "2026-12-22T13:05:00Z"
+      "updatedAt": "2026-12-22T13:48:00Z"
     }
   ]
 }
