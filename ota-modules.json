@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-22T15:35:00Z",
+  "updatedAt": "2026-12-22T18:05:00Z",
   "modules": [
     {
       "id": "rona-mod-encoding",
@@ -39,10 +39,11 @@
       "slot": "lana",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-lana",
-      "latestVersion": "1.1.14",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-lana/releases/download/v1.1.14/rona-mod-lana-v1.1.14.zip",
+      "latestVersion": "1.1.15",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-lana/releases/download/v1.1.15/rona-mod-lana-v1.1.15.zip",
+      "sha256": "00e20555f8f2a7f3a0d4f7b8980533af70d26dc62205673afa915eb59bbde6cc",
       "minBridgeVersion": "1.2.0",
-      "updatedAt": "2026-12-22T15:35:00Z"
+      "updatedAt": "2026-12-22T18:05:00Z"
     },
     {
       "id": "rona-mod-media",
@@ -53,10 +54,11 @@
       "slot": "media-player",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-media",
-      "latestVersion": "1.0.9",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-media/releases/download/v1.0.9/rona-mod-media-v1.0.9.zip",
+      "latestVersion": "1.0.10",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-media/releases/download/v1.0.10/rona-mod-media-v1.0.10.zip",
+      "sha256": "b1225928a00fd8943d3981250128ced5d920d3c6aa0f1096f94aec2b243e1e53",
       "minBridgeVersion": "1.2.0",
-      "updatedAt": "2026-12-22T15:35:00Z"
+      "updatedAt": "2026-12-22T18:05:00Z"
     }
   ]
 }
