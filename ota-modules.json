@@ -44,11 +44,11 @@
       "slot": "lana",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-lana",
-      "latestVersion": "1.1.21",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-lana/releases/download/v1.1.21/rona-mod-lana-v1.1.21.zip",
-      "sha256": "745a5309210d6bbeabf493152b83c5fb8c4f7448e2a7845a3826d53c8c4899b2",
+      "latestVersion": "1.1.22",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-lana/releases/download/v1.1.22/rona-mod-lana-v1.1.22.zip",
+      "sha256": "e96b7524add51c274ac4e23a124137e6d03110ba7668f6c4b6158f94626d832c",
       "minBridgeVersion": "1.2.0",
-      "updatedAt": "2026-12-23T07:45:01Z"
+      "updatedAt": "2026-12-23T08:50:15Z"
     },
     {
       "id": "rona-mod-media",
