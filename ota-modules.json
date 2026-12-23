@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-23T07:45:01Z",
+  "updatedAt": "2026-12-23T10:53:12Z",
   "modules": [
     {
       "id": "rona-mod-encoding",
@@ -44,11 +44,11 @@
       "slot": "lana",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-lana",
-      "latestVersion": "1.1.22",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-lana/releases/download/v1.1.22/rona-mod-lana-v1.1.22.zip",
-      "sha256": "0f54277db7b1198cc30edb6471cc0dd3d8d11ef6c40e96876b4bda1950b3686c",
+      "latestVersion": "1.1.23",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-lana/releases/download/v1.1.23/rona-mod-lana-v1.1.23.zip",
+      "sha256": "2168d3ce6acbd393c64e3c4253d75e4a6f901e3d6568762c5baee0a99ba957fb",
       "minBridgeVersion": "1.2.0",
-      "updatedAt": "2026-12-23T08:50:15Z"
+      "updatedAt": "2026-12-23T10:53:12Z"
     },
     {
       "id": "rona-mod-media",
