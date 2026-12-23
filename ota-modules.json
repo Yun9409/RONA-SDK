@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-23T02:02:00Z",
+  "updatedAt": "2026-12-23T03:25:00Z",
   "modules": [
     {
       "id": "rona-mod-encoding",
@@ -11,11 +11,11 @@
       "slot": "encoding-fix",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-encoding",
-      "latestVersion": "1.0.5",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-encoding/releases/download/v1.0.5/rona-mod-encoding-v1.0.5.zip",
-      "sha256": "94c380b687b0640c83e76d08a361b6782ee0f09407191d4252f2f883051b8059",
+      "latestVersion": "1.0.6",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-encoding/releases/download/v1.0.6/rona-mod-encoding-v1.0.6.zip",
+      "sha256": "97546b41ffbc03fec95cb0b9c2df2d0abba6b6b194e807a818115d6d6956436b",
       "minBridgeVersion": "1.2.0",
-      "updatedAt": "2026-12-23T02:02:00Z"
+      "updatedAt": "2026-12-23T03:25:00Z"
     },
     {
       "id": "rona-mod-game",
@@ -26,11 +26,11 @@
       "slot": "game-player",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-game",
-      "latestVersion": "1.0.5",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-game/releases/download/v1.0.5/rona-mod-game-v1.0.5.zip",
-      "sha256": "a9ba252e1fc078ddd0abc53589565410a0de8286c01cf81b3ec036c9596def6b",
+      "latestVersion": "1.0.6",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-game/releases/download/v1.0.6/rona-mod-game-v1.0.6.zip",
+      "sha256": "ce256cf077b4ebc3b4fab8035051f416a5dbc2d7e7fa28093da2bb6f57c29867",
       "minBridgeVersion": "1.2.0",
-      "updatedAt": "2026-12-23T02:02:00Z"
+      "updatedAt": "2026-12-23T03:25:00Z"
     },
     {
       "id": "rona-mod-lana",
@@ -41,11 +41,11 @@
       "slot": "lana",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-lana",
-      "latestVersion": "1.1.17",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-lana/releases/download/v1.1.17/rona-mod-lana-v1.1.17.zip",
-      "sha256": "9bbc6bf5cefc931c55fa979392e54ddee83623e68d1e37f785cd522747339618",
+      "latestVersion": "1.1.18",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-lana/releases/download/v1.1.18/rona-mod-lana-v1.1.18.zip",
+      "sha256": "302a0786e2210d818914e09adc845db82e40fe7703af9d060283672d698e2b6a",
       "minBridgeVersion": "1.2.0",
-      "updatedAt": "2026-12-23T02:02:00Z"
+      "updatedAt": "2026-12-23T03:25:00Z"
     },
     {
       "id": "rona-mod-media",
@@ -56,11 +56,11 @@
       "slot": "media-player",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-media",
-      "latestVersion": "1.0.14",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-media/releases/download/v1.0.14/rona-mod-media-v1.0.14.zip",
-      "sha256": "b2e6ea621d81a19dc41d764cb0e732cd8121f21dbd773b9bdc80952a1c0b35ad",
+      "latestVersion": "1.0.15",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-media/releases/download/v1.0.15/rona-mod-media-v1.0.15.zip",
+      "sha256": "4279220fc7ded62df626f91b175b8668eecf4fa7363a3939f3281c7608527ff8",
       "minBridgeVersion": "1.2.0",
-      "updatedAt": "2026-12-23T02:02:00Z"
+      "updatedAt": "2026-12-23T03:25:00Z"
     }
   ]
 }
