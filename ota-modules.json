@@ -1,66 +1,70 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-23T03:25:00Z",
+  "updatedAt": "2026-12-23T04:01:00Z",
   "modules": [
     {
       "id": "rona-mod-encoding",
       "name": "언어 복구",
+      "tagline": "깨진 글자 · 파일명 복구",
       "description": "깨진 게임 글자·CP949/Shift-JIS/GBK/Big5 파일명 복구 및 로케일 프로필 관리 모듈",
       "icon": "languages",
       "accent": "#F97316",
       "slot": "encoding-fix",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-encoding",
-      "latestVersion": "1.0.6",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-encoding/releases/download/v1.0.6/rona-mod-encoding-v1.0.6.zip",
-      "sha256": "97546b41ffbc03fec95cb0b9c2df2d0abba6b6b194e807a818115d6d6956436b",
+      "latestVersion": "1.0.7",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-encoding/releases/download/v1.0.7/rona-mod-encoding-v1.0.7.zip",
+      "sha256": "06a6cb53a0e404426e8771de6c20bcac4dca7d1dd4a043c2e9cb09d289d846b3",
       "minBridgeVersion": "1.2.0",
-      "updatedAt": "2026-12-23T03:25:00Z"
+      "updatedAt": "2026-12-23T04:01:00Z"
     },
     {
       "id": "rona-mod-game",
       "name": "게임",
+      "tagline": "게임 실행 · 실시간 번역",
       "description": "RPG Maker/웹 게임 플레이어, 실시간 AI 대사·화면 번역, 치트 및 Windows PC 런처 모듈",
       "icon": "gamepad",
       "accent": "#22C55E",
       "slot": "game-player",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-game",
-      "latestVersion": "1.0.6",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-game/releases/download/v1.0.6/rona-mod-game-v1.0.6.zip",
-      "sha256": "ce256cf077b4ebc3b4fab8035051f416a5dbc2d7e7fa28093da2bb6f57c29867",
+      "latestVersion": "1.0.7",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-game/releases/download/v1.0.7/rona-mod-game-v1.0.7.zip",
+      "sha256": "a7e545643a7008b01a1f9709ba4dfebc0723cb19be8c5e59d06a2e2838bf0364",
       "minBridgeVersion": "1.2.0",
-      "updatedAt": "2026-12-23T03:25:00Z"
+      "updatedAt": "2026-12-23T04:01:00Z"
     },
     {
       "id": "rona-mod-lana",
       "name": "Lana",
+      "tagline": "로컬 · PC 이미지 스튜디오",
       "description": "Lana 이미지 생성 스튜디오 · 로컬/PC 이미지 생성 · 프리셋 · LoRA · 모델 선택 모듈",
       "icon": "sparkles",
       "accent": "#29B6F6",
       "slot": "lana",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-lana",
-      "latestVersion": "1.1.18",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-lana/releases/download/v1.1.18/rona-mod-lana-v1.1.18.zip",
-      "sha256": "302a0786e2210d818914e09adc845db82e40fe7703af9d060283672d698e2b6a",
+      "latestVersion": "1.1.19",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-lana/releases/download/v1.1.19/rona-mod-lana-v1.1.19.zip",
+      "sha256": "9c5bf1bb5ee3c34c715be145bd184f81ae3038163ddca46e0a701646c73c1fad",
       "minBridgeVersion": "1.2.0",
-      "updatedAt": "2026-12-23T03:25:00Z"
+      "updatedAt": "2026-12-23T04:01:00Z"
     },
     {
       "id": "rona-mod-media",
       "name": "미디어",
+      "tagline": "오프라인 재생 · 실시간 자막",
       "description": "오프라인 미디어 보관함 · 제스처 플레이어 · 장면 찾기 · 실시간 한글 자막 모듈",
       "icon": "film",
       "accent": "#F43F5E",
       "slot": "media-player",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-media",
-      "latestVersion": "1.0.15",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-media/releases/download/v1.0.15/rona-mod-media-v1.0.15.zip",
-      "sha256": "4279220fc7ded62df626f91b175b8668eecf4fa7363a3939f3281c7608527ff8",
+      "latestVersion": "1.0.16",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-media/releases/download/v1.0.16/rona-mod-media-v1.0.16.zip",
+      "sha256": "833a8b08d8d33019813f5fb42875a42adb56ec4e59a408b972569c322689a1f9",
       "minBridgeVersion": "1.2.0",
-      "updatedAt": "2026-12-23T03:25:00Z"
+      "updatedAt": "2026-12-23T04:01:00Z"
     }
   ]
 }
