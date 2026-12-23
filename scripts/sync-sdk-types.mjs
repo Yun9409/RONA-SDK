@@ -49,6 +49,7 @@ const REQUIRED_NON_VIDEO_CONTRACTS = [
   { name: 'models.listServerModels', pattern: /\blistServerModels\?:\s*\(opts\?:\s*\{\s*rescan\?:\s*boolean\s*\}\)/ },
   { name: 'models.getServerStatus', pattern: /\bgetServerStatus\?:\s*\(\)\s*=>\s*Promise<RonaServerStatusSnapshot>;/ },
   { name: 'models.unloadServerEngine', pattern: /\bunloadServerEngine\?:\s*\(\)\s*=>\s*Promise<\{\s*ok:\s*boolean\s*\}>;/ },
+  { name: 'navigation.registerBackHandler', pattern: /\bregisterBackHandler:\s*\(/ },
 ];
 
 /**

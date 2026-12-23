@@ -1372,6 +1372,11 @@ export interface RonaSdk {
     openMiniApp: (extensionId: string, launchPayload?: unknown) => Promise<boolean>;
     useBuiltinFallback: () => Promise<void>;
   };
+  navigation?: {
+    registerBackHandler: (
+      handler: () => boolean | void | Promise<boolean | void>
+    ) => () => void;
+  };
   bus: {
     emit: (topic: string, payload?: unknown) => Promise<void>;
     on: (
