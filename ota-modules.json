@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-26T15:00:00Z",
+  "updatedAt": "2026-12-26T15:04:00Z",
   "modules": [
     {
       "id": "rona-mod-encoding",
@@ -73,6 +73,78 @@
       "sha256": "ae8abb352c778d739d734da7ef15b21bd4a8039f0169cc537f05c4d84dd09413",
       "minBridgeVersion": "1.2.0",
       "updatedAt": "2026-12-24T03:19:43Z"
+    },
+    {
+      "id": "rona-mod-voice-studio",
+      "name": "보이스 스튜디오",
+      "tagline": "한국어 음성 복제 · 음성 모델 관리",
+      "description": "ElevenLabs 보이스 클로닝 · 보이스 뱅크 관리 · PC 및 온디바이스 한국어 음성 모델 팩 설치 모듈",
+      "icon": "mic",
+      "accent": "#0EA5E9",
+      "category": "voice",
+      "slot": "voice-studio",
+      "mode": "slot-override",
+      "repo": "Yun9409/rona-mod-voice-studio",
+      "latestVersion": "1.0.0",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-voice-studio/releases/download/v1.0.0/rona-mod-voice-studio-v1.0.0.zip",
+      "sizeBytes": 93398,
+      "sha256": "c162eda6ea5914e3be08cf011e763c336632785be10d75ed9c8bd02fa5b45968",
+      "minBridgeVersion": "1.3.0",
+      "updatedAt": "2026-12-26T15:03:28Z"
+    },
+    {
+      "id": "rona-mod-aicore-lab",
+      "name": "AI Core 실험실",
+      "tagline": "Gemini Nano · 온디바이스 보조 도구",
+      "description": "기기 AI Core 진단 · 요약·교정·재작성·이미지 묘사·음성·임베딩 온디바이스 모델 관리 및 테스트 실험실",
+      "icon": "cpu",
+      "accent": "#0284C7",
+      "category": "engine",
+      "slot": "aicore-lab",
+      "mode": "slot-override",
+      "repo": "Yun9409/rona-mod-aicore-lab",
+      "latestVersion": "1.0.0",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-aicore-lab/releases/download/v1.0.0/rona-mod-aicore-lab-v1.0.0.zip",
+      "sizeBytes": 93064,
+      "sha256": "b2a12e3f09d7671d466f6f6d3bd57eacc4bc95d9da8206607324807b5cf17528",
+      "minBridgeVersion": "1.3.0",
+      "updatedAt": "2026-12-26T15:03:36Z"
+    },
+    {
+      "id": "rona-mod-agent-hub",
+      "name": "에이전트",
+      "tagline": "맞춤 에이전트 · 스킬 스튜디오",
+      "description": "맞춤형 AI 에이전트 · 스킬 카드 · 프리셋 템플릿 · 가져오기/내보내기 및 즉시 테스트 스튜디오",
+      "icon": "bot",
+      "accent": "#7C3AED",
+      "category": "tools",
+      "slot": "agent-hub",
+      "mode": "slot-override",
+      "repo": "Yun9409/rona-mod-agent-hub",
+      "latestVersion": "1.0.0",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-agent-hub/releases/download/v1.0.0/rona-mod-agent-hub-v1.0.0.zip",
+      "sizeBytes": 88217,
+      "sha256": "d20317e84898773d93599105ce6249097ffa6d65d697c718d783391888128f2a",
+      "minBridgeVersion": "1.3.0",
+      "updatedAt": "2026-12-26T15:03:35Z"
+    },
+    {
+      "id": "rona-mod-webui-studio",
+      "name": "웹 스튜디오",
+      "tagline": "ComfyUI · Forge 원격 연결",
+      "description": "원격 ComfyUI · Forge Neo · A1111 브라우저 연결, 한국어 태그 조합 및 생성 이미지 갤러리 자동 회수 모듈",
+      "icon": "globe",
+      "accent": "#3B9EFF",
+      "category": "creative",
+      "slot": "webui-studio",
+      "mode": "slot-override",
+      "repo": "Yun9409/rona-mod-webui-studio",
+      "latestVersion": "1.0.0",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-webui-studio/releases/download/v1.0.0/rona-mod-webui-studio-v1.0.0.zip",
+      "sizeBytes": 85574,
+      "sha256": "cf5cd74efbe558b2806a9e8d69c48f0f0f4371f8ac27a5bacc8eaa6b208af5a4",
+      "minBridgeVersion": "1.3.0",
+      "updatedAt": "2026-12-26T15:03:33Z"
     }
   ]
 }
