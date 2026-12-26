@@ -1,5 +1,5 @@
-export const RONA_SDK_VERSION = '1.5.0';
-export const RONA_BRIDGE_VERSION = '1.5.0';
+export const RONA_SDK_VERSION = '1.5.1';
+export const RONA_BRIDGE_VERSION = '1.5.1';
 
 export class RonaSdkError extends Error {
   constructor(message) {

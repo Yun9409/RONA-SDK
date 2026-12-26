@@ -1434,6 +1434,7 @@ export type RonaVoiceSttProvider =
 export type RonaVoiceTtsProvider =
   | 'auto_korean_best'
   | 'pc_zonos3_clone'
+  | 'ondevice_zonos3_clone'
   | 'pc_supertonic3_ko'
   | 'pc_external_clone'
   | 'ondevice_supertonic3_ko'
@@ -1535,6 +1536,13 @@ export interface RonaVoiceStatusSnapshot {
     modelId: string | null;
     percent: number;
     phase?: string;
+  };
+  androidZonosReady: boolean;
+  androidZonosInstalled: boolean;
+  androidZonosDownload?: {
+    active: boolean;
+    percent: number;
+    phase: string;
   };
   sherpaStatus?: {
     available: boolean;
