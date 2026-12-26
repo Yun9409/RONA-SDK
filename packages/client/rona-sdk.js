@@ -1,5 +1,5 @@
-export const RONA_SDK_VERSION = '1.2.1';
-export const RONA_BRIDGE_VERSION = '1.2.0';
+export const RONA_SDK_VERSION = '1.3.0';
+export const RONA_BRIDGE_VERSION = '1.3.0';
 
 export class RonaSdkError extends Error {
   constructor(message) {
@@ -78,4 +78,169 @@ export async function collectStreamText(streamHandle, onDelta) {
   }
   const final = await streamHandle.result;
   return final.text || latest;
+}
+
+let fallbackRpcSeq = 0;
+
+function invokePostMessageRpc(method, params, timeoutMs = 30000) {
+  if (typeof window === 'undefined' || !window.parent || window.parent === window) {
+    return Promise.reject(new RonaUnavailableError());
+  }
+  const requestId = `sdk-rpc-${Date.now()}-${++fallbackRpcSeq}`;
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      window.removeEventListener('message', onMessage);
+      reject(new RonaTimeoutError(`RONA RPC "${method}" timed out after ${timeoutMs}ms`));
+    }, Math.max(500, timeoutMs));
+
+    const onMessage = (event) => {
+      const data = event && event.data;
+      if (!data || data.__ronaRpcRes !== true || data.requestId !== requestId) return;
+      clearTimeout(timer);
+      window.removeEventListener('message', onMessage);
+      if (data.ok) {
+        resolve(data.result);
+      } else {
+        reject(new RonaSdkError(data.error || `RONA RPC "${method}" failed`));
+      }
+    };
+
+    window.addEventListener('message', onMessage);
+    window.parent.postMessage(
+      {
+        __ronaRpc: true,
+        requestId,
+        method,
+        params: params === undefined ? null : params,
+      },
+      '*'
+    );
+  });
+}
+
+function invokeHostDomainMethod(domain, methodName, args, rpcParams, ronaInstance) {
+  const rona = ronaInstance || (isRonaAvailable() ? window.rona : null);
+  const direct = rona && rona[domain] && rona[domain][methodName];
+  if (typeof direct === 'function') {
+    return direct.apply(rona[domain], args);
+  }
+  const rpcMethod = `${domain}.${methodName}`;
+  if (typeof window !== 'undefined' && window.parent && window.parent !== window) {
+    return invokePostMessageRpc(rpcMethod, rpcParams);
+  }
+  if (rona && rona.ipc && typeof rona.ipc.call === 'function') {
+    return rona.ipc.call('host', rpcMethod, rpcParams);
+  }
+  return Promise.reject(new RonaUnavailableError());
+}
+
+export function createVoiceClient(ronaInstance) {
+  return {
+    getStatus: () => invokeHostDomainMethod('voice', 'getStatus', [], null, ronaInstance),
+    getCatalog: () => invokeHostDomainMethod('voice', 'getCatalog', [], null, ronaInstance),
+    installModel: (payload) =>
+      invokeHostDomainMethod('voice', 'installModel', [payload], payload || {}, ronaInstance),
+    cancelInstall: (payload) =>
+      invokeHostDomainMethod('voice', 'cancelInstall', [payload], payload || {}, ronaInstance),
+    listVoiceBank: () => invokeHostDomainMethod('voice', 'listVoiceBank', [], null, ronaInstance),
+    importVoice: (payload) =>
+      invokeHostDomainMethod('voice', 'importVoice', [payload], payload || {}, ronaInstance),
+    deleteVoice: (voiceId) => {
+      const params =
+        typeof voiceId === 'string' ? { voiceId } : voiceId && typeof voiceId === 'object' ? voiceId : { voiceId: '' };
+      return invokeHostDomainMethod('voice', 'deleteVoice', [voiceId], params, ronaInstance);
+    },
+    pullElevenLabs: (payload) =>
+      invokeHostDomainMethod('voice', 'pullElevenLabs', [payload], payload || {}, ronaInstance),
+    getRouting: () => invokeHostDomainMethod('voice', 'getRouting', [], null, ronaInstance),
+    updateRouting: (patch) =>
+      invokeHostDomainMethod('voice', 'updateRouting', [patch], patch || {}, ronaInstance),
+    previewSpeak: (payload) =>
+      invokeHostDomainMethod('voice', 'previewSpeak', [payload], payload || {}, ronaInstance),
+    stopSpeak: () => invokeHostDomainMethod('voice', 'stopSpeak', [], null, ronaInstance),
+    listCharacters: () => invokeHostDomainMethod('voice', 'listCharacters', [], null, ronaInstance),
+    updateCharacterVoice: (characterId, voiceProfile) =>
+      invokeHostDomainMethod(
+        'voice',
+        'updateCharacterVoice',
+        [characterId, voiceProfile],
+        { characterId, voiceProfile: voiceProfile ?? null },
+        ronaInstance
+      ),
+  };
+}
+
+export function createAiCoreClient(ronaInstance) {
+  return {
+    getState: () => invokeHostDomainMethod('aicore', 'getState', [], null, ronaInstance),
+    checkCapabilities: () =>
+      invokeHostDomainMethod('aicore', 'checkCapabilities', [], null, ronaInstance),
+    downloadFeature: (feature) => {
+      const params =
+        typeof feature === 'string' ? { feature } : feature && typeof feature === 'object' ? feature : { feature: '' };
+      return invokeHostDomainMethod('aicore', 'downloadFeature', [feature], params, ronaInstance);
+    },
+    cancelDownload: (feature) =>
+      invokeHostDomainMethod('aicore', 'cancelDownload', [feature], { feature }, ronaInstance),
+    releaseFeature: (feature) =>
+      invokeHostDomainMethod('aicore', 'releaseFeature', [feature], { feature }, ronaInstance),
+    updateSettings: (patch) =>
+      invokeHostDomainMethod('aicore', 'updateSettings', [patch], patch || {}, ronaInstance),
+    runPlayground: (payload) =>
+      invokeHostDomainMethod('aicore', 'runPlayground', [payload], payload || {}, ronaInstance),
+  };
+}
+
+export function createAgentsClient(ronaInstance) {
+  return {
+    getState: () => invokeHostDomainMethod('agents', 'getState', [], null, ronaInstance),
+    saveAgent: (agent) =>
+      invokeHostDomainMethod('agents', 'saveAgent', [agent], { agent }, ronaInstance),
+    deleteAgent: (agentId) =>
+      invokeHostDomainMethod('agents', 'deleteAgent', [agentId], { agentId }, ronaInstance),
+    setActiveAgents: (ids) =>
+      invokeHostDomainMethod('agents', 'setActiveAgents', [ids], ids || {}, ronaInstance),
+    saveSkill: (skill) =>
+      invokeHostDomainMethod('agents', 'saveSkill', [skill], { skill }, ronaInstance),
+    deleteSkill: (skillId) =>
+      invokeHostDomainMethod('agents', 'deleteSkill', [skillId], { skillId }, ronaInstance),
+    updateRouting: (patch) =>
+      invokeHostDomainMethod('agents', 'updateRouting', [patch], patch || {}, ronaInstance),
+  };
+}
+
+export function createWebUiClient(ronaInstance) {
+  return {
+    getState: () => invokeHostDomainMethod('webui', 'getState', [], null, ronaInstance),
+    saveState: (patch) =>
+      invokeHostDomainMethod('webui', 'saveState', [patch], patch || {}, ronaInstance),
+    openNativeBrowser: (payload) =>
+      invokeHostDomainMethod('webui', 'openNativeBrowser', [payload], payload || {}, ronaInstance),
+    drainCapturedImages: () =>
+      invokeHostDomainMethod('webui', 'drainCapturedImages', [], null, ronaInstance),
+    importCapturedToGallery: (payload) =>
+      invokeHostDomainMethod(
+        'webui',
+        'importCapturedToGallery',
+        [payload],
+        payload || {},
+        ronaInstance
+      ),
+  };
+}
+
+export const voice = createVoiceClient();
+export const aicore = createAiCoreClient();
+export const agents = createAgentsClient();
+export const webui = createWebUiClient();
+
+export function createRonaClient(ronaInstance) {
+  const base = ronaInstance || getRona();
+  return {
+    base,
+    voice: createVoiceClient(base),
+    aicore: createAiCoreClient(base),
+    agents: createAgentsClient(base),
+    webui: createWebUiClient(base),
+  };
 }

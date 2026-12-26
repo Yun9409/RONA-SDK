@@ -47,6 +47,21 @@
       "pattern": "^#[0-9a-fA-F]{6}$",
       "default": "#29B6F6"
     },
+    "category": {
+      "type": "string",
+      "enum": ["creative", "voice", "engine", "memory", "tools", "entertainment"],
+      "description": "Module Store category used for filtering."
+    },
+    "sizeBytes": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Release package archive size in bytes."
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$",
+      "description": "Lowercase hexadecimal SHA-256 checksum of the release archive."
+    },
     "entry": {
       "type": "string",
       "default": "index.html"
@@ -63,7 +78,20 @@
     },
     "slot": {
       "type": "string",
-      "enum": ["encoding-fix", "game-player", "lana", "media-player"],
+      "enum": [
+        "encoding-fix",
+        "game-player",
+        "lana",
+        "media-player",
+        "voice-studio",
+        "aicore-lab",
+        "agent-hub",
+        "webui-studio",
+        "memory-docs",
+        "gallery",
+        "model-hub",
+        "workshop"
+      ],
       "description": "Target module slot when mode is 'slot-override'."
     },
     "repo": {
@@ -72,7 +100,7 @@
     },
     "minBridgeVersion": {
       "type": "string",
-      "default": "1.2.0",
+      "default": "1.3.0",
       "description": "Minimum required window.rona.bridgeVersion."
     },
     "permissions": {
@@ -94,7 +122,12 @@
           "fs",
           "encoding",
           "games",
-          "media"
+          "media",
+          "voice",
+          "aicore",
+          "agents",
+          "webui",
+          "rag"
         ]
       }
     },
