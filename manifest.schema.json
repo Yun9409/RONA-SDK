@@ -52,6 +52,11 @@
       "enum": ["creative", "voice", "engine", "memory", "tools", "entertainment"],
       "description": "Module Store category used for filtering."
     },
+    "installKind": {
+      "type": "string",
+      "enum": ["miniapp", "bundle_pack"],
+      "description": "Optional install display kind in the store (bundle_pack or >=1MB shows cloud download + size badge)."
+    },
     "sizeBytes": {
       "type": "integer",
       "minimum": 0,
@@ -88,8 +93,10 @@
         "agent-hub",
         "webui-studio",
         "memory-docs",
+        "tag_dict",
         "gallery",
         "model-hub",
+        "model_hub",
         "workshop"
       ],
       "description": "Target module slot when mode is 'slot-override'."
@@ -100,7 +107,7 @@
     },
     "minBridgeVersion": {
       "type": "string",
-      "default": "1.3.0",
+      "default": "1.4.0",
       "description": "Minimum required window.rona.bridgeVersion."
     },
     "permissions": {
@@ -115,6 +122,8 @@
           "memories",
           "characters",
           "models",
+          "model_hub",
+          "tags",
           "audio",
           "storage.shared",
           "ui",

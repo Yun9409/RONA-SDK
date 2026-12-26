@@ -1,5 +1,5 @@
-export const RONA_SDK_VERSION = '1.3.0';
-export const RONA_BRIDGE_VERSION = '1.3.0';
+export const RONA_SDK_VERSION = '1.4.0';
+export const RONA_BRIDGE_VERSION = '1.4.0';
 
 export class RonaSdkError extends Error {
   constructor(message) {
@@ -118,7 +118,7 @@ function invokePostMessageRpc(method, params, timeoutMs = 30000) {
   });
 }
 
-function invokeHostDomainMethod(domain, methodName, args, rpcParams, ronaInstance) {
+function invokeHostDomainMethod(domain, methodName, args, rpcParams, ronaInstance, timeoutMs = 30000) {
   const rona = ronaInstance || (isRonaAvailable() ? window.rona : null);
   const direct = rona && rona[domain] && rona[domain][methodName];
   if (typeof direct === 'function') {
@@ -126,7 +126,7 @@ function invokeHostDomainMethod(domain, methodName, args, rpcParams, ronaInstanc
   }
   const rpcMethod = `${domain}.${methodName}`;
   if (typeof window !== 'undefined' && window.parent && window.parent !== window) {
-    return invokePostMessageRpc(rpcMethod, rpcParams);
+    return invokePostMessageRpc(rpcMethod, rpcParams, timeoutMs);
   }
   if (rona && rona.ipc && typeof rona.ipc.call === 'function') {
     return rona.ipc.call('host', rpcMethod, rpcParams);
@@ -231,10 +231,115 @@ export function createWebUiClient(ronaInstance) {
   };
 }
 
+export function createTagsClient(ronaInstance) {
+  return {
+    getStatus: () => invokeHostDomainMethod('tags', 'getStatus', [], null, ronaInstance),
+    search: (params) =>
+      invokeHostDomainMethod('tags', 'search', [params], params || { query: '' }, ronaInstance),
+    importCsv: (params) =>
+      invokeHostDomainMethod('tags', 'importCsv', [params], params || { csvText: '' }, ronaInstance, 120000),
+    clearDictionary: () =>
+      invokeHostDomainMethod('tags', 'clearDictionary', [], null, ronaInstance),
+    listCustomTags: () =>
+      invokeHostDomainMethod('tags', 'listCustomTags', [], null, ronaInstance),
+    upsertCustomTag: (entry) =>
+      invokeHostDomainMethod('tags', 'upsertCustomTag', [entry], entry || {}, ronaInstance),
+    deleteCustomTag: (tag) =>
+      invokeHostDomainMethod(
+        'tags',
+        'deleteCustomTag',
+        [tag],
+        typeof tag === 'string' ? { tag } : tag || { tag: '' },
+        ronaInstance
+      ),
+  };
+}
+
+export function createWorkshopClient(ronaInstance) {
+  return {
+    listCharacters: () =>
+      invokeHostDomainMethod('workshop', 'listCharacters', [], null, ronaInstance),
+    getCharacter: (id) =>
+      invokeHostDomainMethod('workshop', 'getCharacter', [id], { id }, ronaInstance),
+    saveCharacter: (character) =>
+      invokeHostDomainMethod('workshop', 'saveCharacter', [character], { character }, ronaInstance),
+    deleteCharacter: (id) =>
+      invokeHostDomainMethod('workshop', 'deleteCharacter', [id], { id }, ronaInstance),
+    importCharacterFile: (params) =>
+      invokeHostDomainMethod('workshop', 'importCharacterFile', [params], params || {}, ronaInstance, 60000),
+    exportCharacterCard: (params) =>
+      invokeHostDomainMethod('workshop', 'exportCharacterCard', [params], params || {}, ronaInstance, 60000),
+    runCopilot: (params) =>
+      invokeHostDomainMethod('workshop', 'runCopilot', [params], params || {}, ronaInstance, 120000),
+    listPresets: () =>
+      invokeHostDomainMethod('workshop', 'listPresets', [], null, ronaInstance),
+  };
+}
+
+export function createModelHubClient(ronaInstance) {
+  return {
+    getState: () => invokeHostDomainMethod('modelHub', 'getState', [], null, ronaInstance),
+    searchHuggingFace: (params) =>
+      invokeHostDomainMethod('modelHub', 'searchHuggingFace', [params], params || {}, ronaInstance, 45000),
+    fetchRepoFiles: (params) =>
+      invokeHostDomainMethod('modelHub', 'fetchRepoFiles', [params], params || {}, ronaInstance, 45000),
+    startDownload: (params) =>
+      invokeHostDomainMethod('modelHub', 'startDownload', [params], params || {}, ronaInstance),
+    pauseDownload: (id) =>
+      invokeHostDomainMethod('modelHub', 'pauseDownload', [id], { id }, ronaInstance),
+    resumeDownload: (id) =>
+      invokeHostDomainMethod('modelHub', 'resumeDownload', [id], { id }, ronaInstance),
+    cancelDownload: (id) =>
+      invokeHostDomainMethod('modelHub', 'cancelDownload', [id], { id }, ronaInstance),
+    deleteLocalModel: (id) =>
+      invokeHostDomainMethod('modelHub', 'deleteLocalModel', [id], { id }, ronaInstance, 60000),
+    importExternalModelFile: (params) =>
+      invokeHostDomainMethod('modelHub', 'importExternalModelFile', [params], params || {}, ronaInstance, 120000),
+    saveHfToken: (token) =>
+      invokeHostDomainMethod('modelHub', 'saveHfToken', [token], { token: String(token ?? '') }, ronaInstance),
+    verifyModelIntegrity: (id) =>
+      invokeHostDomainMethod('modelHub', 'verifyModelIntegrity', [id], { id }, ronaInstance, 120000),
+  };
+}
+
+export function createGalleryClient(ronaInstance) {
+  return {
+    list: (opts) => invokeHostDomainMethod('gallery', 'list', [opts], opts || {}, ronaInstance),
+    save: (input) => invokeHostDomainMethod('gallery', 'save', [input], input || {}, ronaInstance),
+    pick: (opts) => invokeHostDomainMethod('gallery', 'pick', [opts], opts || {}, ronaInstance),
+    open: () => invokeHostDomainMethod('gallery', 'open', [], null, ronaInstance),
+    search: (opts) => invokeHostDomainMethod('gallery', 'search', [opts], opts || {}, ronaInstance),
+    getEmbeddingStatus: () =>
+      invokeHostDomainMethod('gallery', 'getEmbeddingStatus', [], null, ronaInstance),
+    listImages: (params) =>
+      invokeHostDomainMethod('gallery', 'listImages', [params], params || {}, ronaInstance),
+    getImage: (id) =>
+      invokeHostDomainMethod('gallery', 'getImage', [id], { id }, ronaInstance),
+    deleteImages: (ids) =>
+      invokeHostDomainMethod(
+        'gallery',
+        'deleteImages',
+        [ids],
+        Array.isArray(ids) ? { ids } : ids || { ids: [] },
+        ronaInstance
+      ),
+    toggleFavorite: (id) =>
+      invokeHostDomainMethod('gallery', 'toggleFavorite', [id], { id }, ronaInstance),
+    exportImage: (id) =>
+      invokeHostDomainMethod('gallery', 'exportImage', [id], { id }, ronaInstance, 60000),
+    sendToStudio: (params) =>
+      invokeHostDomainMethod('gallery', 'sendToStudio', [params], params || {}, ronaInstance),
+  };
+}
+
 export const voice = createVoiceClient();
 export const aicore = createAiCoreClient();
 export const agents = createAgentsClient();
 export const webui = createWebUiClient();
+export const tags = createTagsClient();
+export const workshop = createWorkshopClient();
+export const modelHub = createModelHubClient();
+export const gallery = createGalleryClient();
 
 export function createRonaClient(ronaInstance) {
   const base = ronaInstance || getRona();
@@ -244,5 +349,9 @@ export function createRonaClient(ronaInstance) {
     aicore: createAiCoreClient(base),
     agents: createAgentsClient(base),
     webui: createWebUiClient(base),
+    tags: createTagsClient(base),
+    workshop: createWorkshopClient(base),
+    modelHub: createModelHubClient(base),
+    gallery: createGalleryClient(base),
   };
 }

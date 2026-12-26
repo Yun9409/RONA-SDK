@@ -1,8 +1,8 @@
-// RONA SDK Official TypeScript Declarations (v1.3.0)
-// Host Bridge Protocol: window.rona (bridgeVersion "1.3.0")
+// RONA SDK Official TypeScript Declarations (v1.4.0)
+// Host Bridge Protocol: window.rona (bridgeVersion "1.4.0")
 
-export const RONA_SDK_VERSION = '1.3.0' as const;
-export const RONA_BRIDGE_VERSION = '1.3.0' as const;
+export const RONA_SDK_VERSION = '1.4.0' as const;
+export const RONA_BRIDGE_VERSION = '1.4.0' as const;
 
 export type RonaPermission =
   | 'llm'
@@ -11,6 +11,8 @@ export type RonaPermission =
   | 'memories'
   | 'characters'
   | 'models'
+  | 'model_hub'
+  | 'tags'
   | 'audio'
   | 'storage.shared'
   | 'ui'
@@ -25,6 +27,8 @@ export type RonaPermission =
   | 'webui'
   | 'rag';
 
+export type RonaExtensionPermission = RonaPermission;
+
 export type RonaModuleMode = 'slot-override' | 'workspace-tile' | 'background';
 export type RonaModuleSlot =
   | 'encoding-fix'
@@ -36,9 +40,15 @@ export type RonaModuleSlot =
   | 'agent-hub'
   | 'webui-studio'
   | 'memory-docs'
+  | 'tag_dict'
   | 'gallery'
   | 'model-hub'
+  | 'model_hub'
   | 'workshop';
+
+export type RonaExtensionSlot = RonaModuleSlot;
+
+export type RonaModuleInstallKind = 'miniapp' | 'bundle_pack';
 
 export type RonaModuleCategory =
   | 'creative'
@@ -70,6 +80,7 @@ export interface RonaExtensionManifest {
   icon?: string;
   accent?: string;
   category?: RonaModuleCategory;
+  installKind?: RonaModuleInstallKind;
   sizeBytes?: number;
   sha256?: string;
   mode: RonaModuleMode;
@@ -88,6 +99,7 @@ export interface RonaOtaModuleCatalogEntry {
   icon?: string;
   accent?: string;
   category?: RonaModuleCategory;
+  installKind?: RonaModuleInstallKind;
   slot?: RonaModuleSlot | null;
   mode: RonaModuleMode;
   repo: string;
@@ -893,9 +905,301 @@ export interface RonaGalleryItem {
   model?: string;
   backend?: string;
   seed?: number;
+  steps?: number;
+  cfgScale?: number;
+  sampler?: string;
+  source?: string;
+  characterId?: string;
+  characterName?: string;
+  favorite?: boolean;
+  durationSec?: number;
   createdAt: string;
   fileName?: string;
   mimeType?: string;
+}
+
+export interface RonaGalleryListParams {
+  limit?: number;
+  offset?: number;
+  characterId?: string;
+  mediaType?: 'all' | 'image' | 'video';
+  query?: string;
+  favoritesOnly?: boolean;
+}
+
+export interface RonaGalleryListResult {
+  items: RonaGalleryItem[];
+  total: number;
+  hasMore: boolean;
+  characters?: Array<{ id: string; name: string; avatar?: string }>;
+}
+
+export interface RonaTagDictionaryEntry {
+  tag: string;
+  rawTag?: string;
+  ko: string;
+  category?: string;
+  keywords?: string;
+  description?: string;
+  tagCategory?: number;
+  postCount?: number;
+  isCustom?: boolean;
+}
+
+export interface RonaCustomTagEntry {
+  tag: string;
+  ko: string;
+  category?: string;
+  keywords?: string;
+  description?: string;
+  updatedAt?: string;
+}
+
+export interface RonaTagDictionaryStatus {
+  installed: boolean;
+  count: number;
+  customCount: number;
+  totalCount: number;
+  sourceVersion?: string;
+  fileName?: string;
+  sizeBytes?: number;
+  updatedAt?: string;
+  categories?: string[];
+}
+
+export interface RonaTagDictionarySearchParams {
+  query: string;
+  category?: string;
+  limit?: number;
+}
+
+export interface RonaTagDictionarySearchResult {
+  items: RonaTagDictionaryEntry[];
+  total: number;
+  query: string;
+  category?: string;
+}
+
+export interface RonaTagDictionaryImportParams {
+  csvText: string;
+  sourceVersion?: string;
+  fileName?: string;
+}
+
+export interface RonaTagDictionaryImportResult {
+  ok: boolean;
+  count: number;
+  sizeBytes: number;
+  sourceVersion?: string;
+  fileName?: string;
+  error?: string;
+}
+
+export interface RonaWorkshopLorebookEntry {
+  id: string;
+  name?: string;
+  keys: string[];
+  content: string;
+  enabled?: boolean;
+  alwaysActive?: boolean;
+  insertionOrder?: number;
+  priority?: number;
+  selective?: boolean;
+  secondaryKeys?: string[];
+}
+
+export interface RonaWorkshopAssetEntry {
+  id?: string;
+  name: string;
+  type?: string;
+  ext?: string;
+  dataUrl?: string;
+  url?: string;
+}
+
+export interface RonaWorkshopVisualOutfit {
+  id?: string;
+  name: string;
+  prompt: string;
+}
+
+export interface RonaWorkshopCharacterRecord {
+  id: string;
+  name: string;
+  subtitle?: string;
+  description?: string;
+  personality?: string;
+  scenario?: string;
+  firstMessage?: string;
+  alternateGreetings?: string[];
+  mesExample?: string;
+  systemPrompt?: string;
+  postHistoryInstructions?: string;
+  creatorNotes?: string;
+  creator?: string;
+  characterVersion?: string;
+  tags?: string[];
+  avatar?: string;
+  avatarPosition?: { x: number; y: number; scale?: number };
+  visualAppearance?: string;
+  visualOutfits?: RonaWorkshopVisualOutfit[];
+  lorebook?: RonaWorkshopLorebookEntry[];
+  assets?: RonaWorkshopAssetEntry[];
+  voiceProfile?: RonaCharacterVoiceProfile;
+  responseLang?: string;
+  updatedAt?: string;
+  [key: string]: unknown;
+}
+
+export interface RonaWorkshopCopilotParams {
+  prompt: string;
+  mode?: 'character_draft' | 'lorebook' | 'enhance_field' | 'chat';
+  characterId?: string;
+  character?: Partial<RonaWorkshopCharacterRecord>;
+  targetField?: string;
+  presetId?: string;
+  language?: string;
+  [key: string]: unknown;
+}
+
+export interface RonaWorkshopCopilotResult {
+  ok: boolean;
+  text?: string;
+  draft?: Partial<RonaWorkshopCharacterRecord>;
+  lorebook?: RonaWorkshopLorebookEntry[];
+  proposal?: Record<string, unknown>;
+  model?: string;
+  error?: string;
+}
+
+export interface RonaWorkshopPresetSummary {
+  id: string;
+  name: string;
+  description?: string;
+  active?: boolean;
+  temperature?: number;
+  topP?: number;
+  maxTokens?: number;
+  [key: string]: unknown;
+}
+
+export interface RonaModelHubLocalModelItem {
+  id: string;
+  name: string;
+  category: 'llm' | 'sd' | 'lora' | 'vae' | 'encoder' | 'upscaler' | 'vision' | string;
+  format?: string;
+  fileName?: string;
+  filePath?: string;
+  sizeBytes?: number;
+  sizeMB?: number;
+  tags?: string[];
+  active?: boolean;
+  downloaded?: boolean;
+  sourceRepo?: string;
+  updatedAt?: string;
+}
+
+export interface RonaModelHubDownloadItem {
+  id: string;
+  title: string;
+  fileName: string;
+  url: string;
+  targetKind: 'llm' | 'sd' | 'lora' | 'vae' | 'encoder' | 'upscaler' | 'litert' | string;
+  sizeBytes?: number;
+  repoId?: string;
+  status?: 'queued' | 'downloading' | 'paused' | 'completed' | 'failed' | 'cancelled';
+  percent?: number;
+  downloadedBytes?: number;
+  totalBytes?: number;
+  speedBytesPerSec?: number;
+  phase?: string;
+  error?: string;
+}
+
+export interface RonaModelHubCuratedPackage {
+  id: string;
+  name: string;
+  subtitle?: string;
+  description?: string;
+  category?: string;
+  fileName: string;
+  repoId?: string;
+  downloadUrl?: string;
+  sizeLabel?: string;
+  sizeBytes?: number;
+  minRamGb?: number;
+  recommended?: boolean;
+  installed?: boolean;
+  tags?: string[];
+  targetKind?: string;
+}
+
+export interface RonaModelHubHfRepoItem {
+  id: string;
+  author?: string;
+  downloads?: number;
+  likes?: number;
+  lastModified?: string;
+  tags?: string[];
+  gated?: boolean | string;
+  pipelineTag?: string;
+  description?: string;
+}
+
+export interface RonaModelHubHfFileItem {
+  path: string;
+  fileName: string;
+  sizeBytes?: number;
+  sizeLabel?: string;
+  downloadUrl: string;
+  quantLabel?: string;
+  category?: string;
+  recommended?: boolean;
+  installed?: boolean;
+}
+
+export interface RonaModelHubStateSnapshot {
+  isAndroid: boolean;
+  hfTokenConfigured: boolean;
+  hfTokenMasked?: string;
+  civitaiTokenConfigured?: boolean;
+  autoQ4Enabled?: boolean;
+  localModels: RonaModelHubLocalModelItem[];
+  vaultFiles: Array<{
+    id?: string;
+    path: string;
+    name: string;
+    sizeBytes: number;
+    category: string;
+    displayName?: string;
+  }>;
+  curatedPackages: RonaModelHubCuratedPackage[];
+  downloads: {
+    active: RonaModelHubDownloadItem | null;
+    queue: RonaModelHubDownloadItem[];
+    paused?: RonaModelHubDownloadItem[];
+    lastCompleted?: string | null;
+    lastError?: string | null;
+  };
+  storageSummary?: {
+    totalModelBytes: number;
+    modelCount: number;
+    freeStorageGB?: number;
+    totalRamGB?: number;
+  };
+  launchContext?: Record<string, unknown> | null;
+}
+
+export interface RonaModelHubIntegrityResult {
+  ok: boolean;
+  id: string;
+  exists: boolean;
+  readable: boolean;
+  sizeBytes: number;
+  expectedSizeBytes?: number;
+  formatValid?: boolean;
+  sha256?: string;
+  message: string;
 }
 
 export interface RonaGallerySaveInput {
@@ -1030,7 +1334,9 @@ export type RonaNavigationTarget =
   | 'group'
   | 'webui'
   | 'media'
-  | 'voice_studio';
+  | 'voice_studio'
+  | 'tag_dict'
+  | 'gallery';
 
 export type RonaLocaleCharset = 'MS932' | 'GBK' | 'Big5' | 'EUC-KR' | 'UTF-8';
 
@@ -1430,6 +1736,127 @@ export interface RonaSdk {
       message?: string;
     }>;
     getEmbeddingStatus?: () => Promise<RonaEmbeddingStatus>;
+    listImages: (params?: RonaGalleryListParams) => Promise<RonaGalleryListResult>;
+    getImage: (id: string) => Promise<RonaGalleryItem | null>;
+    deleteImages: (ids: string[]) => Promise<{ ok: boolean; deletedCount: number; deletedIds: string[] }>;
+    toggleFavorite: (id: string) => Promise<{ ok: boolean; id: string; favorite: boolean }>;
+    exportImage: (id: string) => Promise<{
+      ok: boolean;
+      id: string;
+      fileName?: string;
+      savedPath?: string;
+      message?: string;
+      error?: string;
+    }>;
+    sendToStudio: (params: {
+      imageId: string;
+      targetSlot: 'lana' | 'chat_avatar' | 'webui';
+      characterId?: string;
+    }) => Promise<{
+      ok: boolean;
+      targetSlot: 'lana' | 'chat_avatar' | 'webui';
+      message?: string;
+      error?: string;
+    }>;
+  };
+  tags: {
+    getStatus: () => Promise<RonaTagDictionaryStatus>;
+    search: (params: RonaTagDictionarySearchParams) => Promise<RonaTagDictionarySearchResult>;
+    importCsv: (params: RonaTagDictionaryImportParams) => Promise<RonaTagDictionaryImportResult>;
+    clearDictionary: () => Promise<{ ok: boolean; clearedCount?: number }>;
+    listCustomTags: () => Promise<RonaCustomTagEntry[]>;
+    upsertCustomTag: (entry: RonaCustomTagEntry) => Promise<{
+      ok: boolean;
+      entry: RonaCustomTagEntry;
+      customCount: number;
+    }>;
+    deleteCustomTag: (tag: string) => Promise<{ ok: boolean; customCount: number }>;
+  };
+  workshop: {
+    listCharacters: () => Promise<RonaWorkshopCharacterRecord[]>;
+    getCharacter: (id: string) => Promise<RonaWorkshopCharacterRecord | null>;
+    saveCharacter: (
+      character: Partial<RonaWorkshopCharacterRecord> & { name: string }
+    ) => Promise<{ ok: boolean; character: RonaWorkshopCharacterRecord; isNew?: boolean }>;
+    deleteCharacter: (id: string) => Promise<{ ok: boolean; deletedId: string }>;
+    importCharacterFile: (params: {
+      fileName: string;
+      mimeType: string;
+      base64Data: string;
+    }) => Promise<{ ok: boolean; character?: RonaWorkshopCharacterRecord; error?: string }>;
+    exportCharacterCard: (params: {
+      characterId: string;
+      format: 'json' | 'png' | 'charx';
+    }) => Promise<{
+      ok: boolean;
+      fileName?: string;
+      mimeType?: string;
+      base64Data?: string;
+      downloaded?: boolean;
+      error?: string;
+    }>;
+    runCopilot: (params: RonaWorkshopCopilotParams) => Promise<RonaWorkshopCopilotResult>;
+    listPresets: () => Promise<RonaWorkshopPresetSummary[]>;
+  };
+  modelHub: {
+    getState: () => Promise<RonaModelHubStateSnapshot>;
+    searchHuggingFace: (params: {
+      query?: string;
+      filter?: string;
+      sort?: string;
+      cursor?: string | null;
+      limit?: number;
+    }) => Promise<{
+      items: RonaModelHubHfRepoItem[];
+      nextCursor?: string | null;
+      hasMore?: boolean;
+      error?: string;
+    }>;
+    fetchRepoFiles: (params: {
+      repoId: string;
+      filter?: string;
+    }) => Promise<{
+      repoId: string;
+      files: RonaModelHubHfFileItem[];
+      gated?: boolean;
+      description?: string;
+      error?: string;
+    }>;
+    startDownload: (params: {
+      id?: string;
+      title: string;
+      fileName: string;
+      url?: string;
+      repoId?: string;
+      targetKind?: string;
+      sizeBytes?: number;
+      curatedPackageId?: string;
+    }) => Promise<{
+      ok: boolean;
+      downloadId?: string;
+      queued?: boolean;
+      error?: string;
+      state?: RonaModelHubStateSnapshot;
+    }>;
+    pauseDownload: (id: string) => Promise<{ ok: boolean; id: string; paused?: boolean; message?: string }>;
+    resumeDownload: (id: string) => Promise<{ ok: boolean; id: string; resumed?: boolean; message?: string }>;
+    cancelDownload: (id: string) => Promise<{ ok: boolean; id: string; cancelled?: boolean }>;
+    deleteLocalModel: (id: string) => Promise<{
+      ok: boolean;
+      deletedId: string;
+      deletedBytes?: number;
+      error?: string;
+    }>;
+    importExternalModelFile: (params?: {
+      category?: 'llm' | 'checkpoints' | 'loras' | 'vae' | 'encoders' | 'upscalers';
+      multiple?: boolean;
+    }) => Promise<{
+      ok: boolean;
+      imported?: Array<{ id?: string; name: string; path: string; sizeBytes: number; category?: string }>;
+      error?: string;
+    }>;
+    saveHfToken: (token: string) => Promise<{ ok: boolean; configured: boolean; masked?: string }>;
+    verifyModelIntegrity: (id: string) => Promise<RonaModelHubIntegrityResult>;
   };
   memories: {
     list: (opts?: { sessionId?: string; limit?: number }) => Promise<RonaMemoryEntry[]>;
