@@ -150,6 +150,8 @@ export function createVoiceClient(ronaInstance) {
         typeof voiceId === 'string' ? { voiceId } : voiceId && typeof voiceId === 'object' ? voiceId : { voiceId: '' };
       return invokeHostDomainMethod('voice', 'deleteVoice', [voiceId], params, ronaInstance);
     },
+    listElevenLabsVoices: (params) =>
+      invokeHostDomainMethod('voice', 'listElevenLabsVoices', [params], params || {}, ronaInstance),
     pullElevenLabs: (payload) =>
       invokeHostDomainMethod('voice', 'pullElevenLabs', [payload], payload || {}, ronaInstance),
     getRouting: () => invokeHostDomainMethod('voice', 'getRouting', [], null, ronaInstance),
