@@ -1,5 +1,5 @@
-export const RONA_SDK_VERSION = '1.4.0';
-export const RONA_BRIDGE_VERSION = '1.4.0';
+export const RONA_SDK_VERSION = '1.5.0';
+export const RONA_BRIDGE_VERSION = '1.5.0';
 
 export class RonaSdkError extends Error {
   constructor(message) {
@@ -154,6 +154,10 @@ export function createVoiceClient(ronaInstance) {
       invokeHostDomainMethod('voice', 'listElevenLabsVoices', [params], params || {}, ronaInstance),
     pullElevenLabs: (payload) =>
       invokeHostDomainMethod('voice', 'pullElevenLabs', [payload], payload || {}, ronaInstance),
+    exportVoiceToDownloads: (params) =>
+      invokeHostDomainMethod('voice', 'exportVoiceToDownloads', [params], params || {}, ronaInstance, 60000),
+    openVoicesFolder: () =>
+      invokeHostDomainMethod('voice', 'openVoicesFolder', [], null, ronaInstance),
     getRouting: () => invokeHostDomainMethod('voice', 'getRouting', [], null, ronaInstance),
     updateRouting: (patch) =>
       invokeHostDomainMethod('voice', 'updateRouting', [patch], patch || {}, ronaInstance),
@@ -332,6 +336,105 @@ export function createGalleryClient(ronaInstance) {
   };
 }
 
+export function createGroupChatClient(ronaInstance) {
+  return {
+    getState: () => invokeHostDomainMethod('groupChat', 'getState', [], null, ronaInstance),
+    listSessions: () => invokeHostDomainMethod('groupChat', 'listSessions', [], null, ronaInstance),
+    saveSession: (session) =>
+      invokeHostDomainMethod('groupChat', 'saveSession', [session], { session }, ronaInstance),
+    deleteSession: (id) =>
+      invokeHostDomainMethod('groupChat', 'deleteSession', [id], { id }, ronaInstance),
+    listWorldviews: () =>
+      invokeHostDomainMethod('groupChat', 'listWorldviews', [], null, ronaInstance),
+    saveWorldview: (wv) =>
+      invokeHostDomainMethod('groupChat', 'saveWorldview', [wv], { worldview: wv, wv }, ronaInstance),
+    deleteWorldview: (id) =>
+      invokeHostDomainMethod('groupChat', 'deleteWorldview', [id], { id }, ronaInstance),
+    runTurn: (params) =>
+      invokeHostDomainMethod('groupChat', 'runTurn', [params], params || {}, ronaInstance, 180000),
+    stopTurn: () => invokeHostDomainMethod('groupChat', 'stopTurn', [], null, ronaInstance),
+    speakMessage: (params) =>
+      invokeHostDomainMethod('groupChat', 'speakMessage', [params], params || {}, ronaInstance, 60000),
+  };
+}
+
+export function createMemoryDocsClient(ronaInstance) {
+  return {
+    getMemoryState: () =>
+      invokeHostDomainMethod('memoryDocs', 'getMemoryState', [], null, ronaInstance),
+    upsertMemories: (nodes) =>
+      invokeHostDomainMethod('memoryDocs', 'upsertMemories', [nodes], { nodes }, ronaInstance),
+    deleteMemories: (ids) =>
+      invokeHostDomainMethod(
+        'memoryDocs',
+        'deleteMemories',
+        [ids],
+        Array.isArray(ids) ? { ids } : ids || { ids: [] },
+        ronaInstance
+      ),
+    updateMemorySettings: (patch) =>
+      invokeHostDomainMethod('memoryDocs', 'updateMemorySettings', [patch], patch || {}, ronaInstance),
+    consolidateNow: (params) =>
+      invokeHostDomainMethod('memoryDocs', 'consolidateNow', [params], params || {}, ronaInstance, 120000),
+    listDocuments: () =>
+      invokeHostDomainMethod('memoryDocs', 'listDocuments', [], null, ronaInstance),
+    importDocument: (params) =>
+      invokeHostDomainMethod('memoryDocs', 'importDocument', [params], params || {}, ronaInstance, 120000),
+    deleteDocument: (docId) =>
+      invokeHostDomainMethod('memoryDocs', 'deleteDocument', [docId], { docId }, ronaInstance),
+    searchKnowledge: (params) =>
+      invokeHostDomainMethod('memoryDocs', 'searchKnowledge', [params], params || {}, ronaInstance, 60000),
+  };
+}
+
+export function createPresetsClient(ronaInstance) {
+  return {
+    listPresets: () => invokeHostDomainMethod('presets', 'listPresets', [], null, ronaInstance),
+    getActivePresetId: () =>
+      invokeHostDomainMethod('presets', 'getActivePresetId', [], null, ronaInstance),
+    setActivePresetId: (id) =>
+      invokeHostDomainMethod('presets', 'setActivePresetId', [id], { id: id ?? null }, ronaInstance),
+    savePreset: (preset) =>
+      invokeHostDomainMethod('presets', 'savePreset', [preset], { preset }, ronaInstance),
+    deletePreset: (id) =>
+      invokeHostDomainMethod('presets', 'deletePreset', [id], { id }, ronaInstance),
+    importPresetJson: (jsonText) =>
+      invokeHostDomainMethod(
+        'presets',
+        'importPresetJson',
+        [jsonText],
+        typeof jsonText === 'string' ? { jsonText } : jsonText || {},
+        ronaInstance
+      ),
+    exportPresetJson: (id) =>
+      invokeHostDomainMethod('presets', 'exportPresetJson', [id], { id }, ronaInstance),
+  };
+}
+
+export function createDeviceSyncClient(ronaInstance) {
+  return {
+    getState: () => invokeHostDomainMethod('deviceSync', 'getState', [], null, ronaInstance),
+    updatePcServerConfig: (patch) =>
+      invokeHostDomainMethod('deviceSync', 'updatePcServerConfig', [patch], patch || {}, ronaInstance),
+    testPcConnection: () =>
+      invokeHostDomainMethod('deviceSync', 'testPcConnection', [], null, ronaInstance, 30000),
+    getPcAdminSnapshot: () =>
+      invokeHostDomainMethod('deviceSync', 'getPcAdminSnapshot', [], null, ronaInstance, 30000),
+    triggerPcRuntimeAction: (params) =>
+      invokeHostDomainMethod('deviceSync', 'triggerPcRuntimeAction', [params], params || {}, ronaInstance, 60000),
+    triggerPcRemoteUpdate: (params) =>
+      invokeHostDomainMethod('deviceSync', 'triggerPcRemoteUpdate', [params], params || {}, ronaInstance, 60000),
+    getMobileNodeState: () =>
+      invokeHostDomainMethod('deviceSync', 'getMobileNodeState', [], null, ronaInstance),
+    updateMobileNodeConfig: (patch) =>
+      invokeHostDomainMethod('deviceSync', 'updateMobileNodeConfig', [patch], patch || {}, ronaInstance),
+    getSyncStatus: () =>
+      invokeHostDomainMethod('deviceSync', 'getSyncStatus', [], null, ronaInstance),
+    runManualSync: (params) =>
+      invokeHostDomainMethod('deviceSync', 'runManualSync', [params], params || {}, ronaInstance, 120000),
+  };
+}
+
 export const voice = createVoiceClient();
 export const aicore = createAiCoreClient();
 export const agents = createAgentsClient();
@@ -340,6 +443,10 @@ export const tags = createTagsClient();
 export const workshop = createWorkshopClient();
 export const modelHub = createModelHubClient();
 export const gallery = createGalleryClient();
+export const groupChat = createGroupChatClient();
+export const memoryDocs = createMemoryDocsClient();
+export const presets = createPresetsClient();
+export const deviceSync = createDeviceSyncClient();
 
 export function createRonaClient(ronaInstance) {
   const base = ronaInstance || getRona();
@@ -353,5 +460,9 @@ export function createRonaClient(ronaInstance) {
     workshop: createWorkshopClient(base),
     modelHub: createModelHubClient(base),
     gallery: createGalleryClient(base),
+    groupChat: createGroupChatClient(base),
+    memoryDocs: createMemoryDocsClient(base),
+    presets: createPresetsClient(base),
+    deviceSync: createDeviceSyncClient(base),
   };
 }

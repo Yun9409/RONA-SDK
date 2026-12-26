@@ -93,11 +93,15 @@
         "agent-hub",
         "webui-studio",
         "memory-docs",
+        "memory_docs",
         "tag_dict",
         "gallery",
         "model-hub",
         "model_hub",
-        "workshop"
+        "workshop",
+        "group_chat",
+        "presets",
+        "device_sync"
       ],
       "description": "Target module slot when mode is 'slot-override'."
     },
@@ -107,7 +111,7 @@
     },
     "minBridgeVersion": {
       "type": "string",
-      "default": "1.4.0",
+      "default": "1.5.0",
       "description": "Minimum required window.rona.bridgeVersion."
     },
     "permissions": {
@@ -120,6 +124,8 @@
           "images",
           "gallery",
           "memories",
+          "memory",
+          "docs",
           "characters",
           "models",
           "model_hub",
@@ -136,7 +142,10 @@
           "aicore",
           "agents",
           "webui",
-          "rag"
+          "rag",
+          "group_chat",
+          "presets",
+          "device_sync"
         ]
       }
     },

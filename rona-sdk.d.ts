@@ -1,14 +1,16 @@
-// RONA SDK Official TypeScript Declarations (v1.4.0)
-// Host Bridge Protocol: window.rona (bridgeVersion "1.4.0")
+// RONA SDK Official TypeScript Declarations (v1.5.0)
+// Host Bridge Protocol: window.rona (bridgeVersion "1.5.0")
 
-export const RONA_SDK_VERSION = '1.4.0' as const;
-export const RONA_BRIDGE_VERSION = '1.4.0' as const;
+export const RONA_SDK_VERSION = '1.5.0' as const;
+export const RONA_BRIDGE_VERSION = '1.5.0' as const;
 
 export type RonaPermission =
   | 'llm'
   | 'images'
   | 'gallery'
   | 'memories'
+  | 'memory'
+  | 'docs'
   | 'characters'
   | 'models'
   | 'model_hub'
@@ -25,7 +27,10 @@ export type RonaPermission =
   | 'aicore'
   | 'agents'
   | 'webui'
-  | 'rag';
+  | 'rag'
+  | 'group_chat'
+  | 'presets'
+  | 'device_sync';
 
 export type RonaExtensionPermission = RonaPermission;
 
@@ -40,11 +45,15 @@ export type RonaModuleSlot =
   | 'agent-hub'
   | 'webui-studio'
   | 'memory-docs'
+  | 'memory_docs'
   | 'tag_dict'
   | 'gallery'
   | 'model-hub'
   | 'model_hub'
-  | 'workshop';
+  | 'workshop'
+  | 'group_chat'
+  | 'presets'
+  | 'device_sync';
 
 export type RonaExtensionSlot = RonaModuleSlot;
 
@@ -1336,7 +1345,9 @@ export type RonaNavigationTarget =
   | 'media'
   | 'voice_studio'
   | 'tag_dict'
-  | 'gallery';
+  | 'gallery'
+  | 'server_hub'
+  | 'device_sync';
 
 export type RonaLocaleCharset = 'MS932' | 'GBK' | 'Big5' | 'EUC-KR' | 'UTF-8';
 
@@ -1557,6 +1568,7 @@ export interface RonaVoiceBankEntry {
   sampleRate?: number;
   sizeBytes?: number;
   sourceFileName?: string;
+  savedFilePath?: string;
   audioUrl?: string;
   createdAt?: string;
   syncedToPc?: boolean;
@@ -1694,6 +1706,301 @@ export interface RonaWebUiStateSnapshot {
   tagDictPresetId?: string;
   tagDictCount?: number;
   tagDictHasCustomCsv?: boolean;
+}
+
+export interface RonaGroupChatCharacterSummary {
+  id: string;
+  name: string;
+  subtitle?: string;
+  avatar?: string;
+  avatarPosition?: { x: number; y: number; scale?: number };
+  description?: string;
+  personality?: string;
+  scenario?: string;
+  voiceProfile?: RonaCharacterVoiceProfile;
+  [key: string]: unknown;
+}
+
+export interface RonaGroupWorldviewRecord {
+  id: string;
+  name: string;
+  description: string;
+  scenario: string;
+  lorebook: RonaWorkshopLorebookEntry[];
+  loreSettings?: Record<string, unknown>;
+  updatedAt: string;
+}
+
+export interface RonaGroupChatMessageRecord {
+  id: string;
+  role: 'user' | 'assistant' | 'system';
+  speakerCharId?: string;
+  speakerName: string;
+  content: string;
+  thinking?: string;
+  createdAt: string;
+  timestamp?: number;
+  updatedAt?: number;
+  modelUsed?: string;
+  attachedImage?: string;
+  disabled?: boolean;
+}
+
+export interface RonaGroupChatSessionRecord {
+  id: string;
+  name: string;
+  memberCharIds: string[];
+  worldviewId?: string;
+  customScenario: string;
+  authorNote: string;
+  turnMode: 'auto' | 'round_robin' | 'manual';
+  autoChainReplies: number;
+  messages: RonaGroupChatMessageRecord[];
+  ltmLastSummarizedCount: number;
+  updatedAt: string;
+  [key: string]: unknown;
+}
+
+export interface RonaGroupChatStateSnapshot {
+  sessions: RonaGroupChatSessionRecord[];
+  worldviews: RonaGroupWorldviewRecord[];
+  characters: RonaGroupChatCharacterSummary[];
+  userPersonaName?: string;
+  autoPlayVoice?: boolean;
+  activeLlmSummary?: {
+    mode: string;
+    label: string;
+  };
+  speakingMessageId?: string | null;
+}
+
+export interface RonaGroupChatRunTurnParams {
+  sessionId: string;
+  userMessage?: string;
+  targetSpeakerCharId?: string;
+  continueChain?: boolean;
+  maxReplies?: number;
+  speakReplies?: boolean;
+  [key: string]: unknown;
+}
+
+export interface RonaGroupChatRunTurnResult {
+  ok: boolean;
+  session?: RonaGroupChatSessionRecord;
+  appendedMessages?: RonaGroupChatMessageRecord[];
+  aborted?: boolean;
+  error?: string;
+}
+
+export interface RonaLtmEntityRef {
+  id: string;
+  name: string;
+  kind: 'user' | 'char';
+}
+
+export interface RonaLtmInteractionLink {
+  fromId: string;
+  fromName: string;
+  toId: string;
+  toName: string;
+  relationType: 'trust' | 'affection' | 'conflict' | 'promise' | 'secret' | 'event' | 'neutral';
+  label: string;
+  sentiment: number;
+  isCharToChar: boolean;
+}
+
+export interface RonaLtmMemoryNodeRecord {
+  id: string;
+  scope: 'solo' | 'group';
+  sessionId: string;
+  sessionName: string;
+  primaryCharId?: string;
+  turnRange: [number, number];
+  category?: 'event' | 'emotion' | 'relationship' | 'fact';
+  title: string;
+  summary: string;
+  detail: string;
+  keywords: string[];
+  emotion: string;
+  importance: 1 | 2 | 3 | 4 | 5;
+  participants: RonaLtmEntityRef[];
+  interactions: RonaLtmInteractionLink[];
+  sourceExcerpt: string;
+  pinned?: boolean;
+  tier?: 'snippet' | 'page';
+  status?: 'draft' | 'published';
+  domain?: string;
+  source?: {
+    sessionId?: string;
+    turnRange?: string;
+    confidence?: number;
+  };
+  createdAt: string;
+  updatedAt?: string;
+}
+
+export interface RonaLtmSettingsRecord {
+  enabled: boolean;
+  autoSummarize: boolean;
+  turnInterval: number;
+  maxInjectedMemories: number;
+  includeCharToCharInSolo: boolean;
+  summarizerEngine?: 'auto' | 'mlkit_summarization' | 'llm';
+}
+
+export interface RonaKnowledgeDocumentRecord {
+  id: string;
+  title: string;
+  fileName: string;
+  mimeType?: string;
+  sizeBytes: number;
+  chunkCount: number;
+  charCount?: number;
+  scope?: 'global' | 'character' | 'worldview';
+  targetId?: string;
+  tags?: string[];
+  summary?: string;
+  embeddingReady?: boolean;
+  createdAt: string;
+  updatedAt?: string;
+  [key: string]: unknown;
+}
+
+export interface RonaKnowledgeSearchHit {
+  docId: string;
+  docTitle: string;
+  chunkId?: string;
+  chunkIndex?: number;
+  text: string;
+  score: number;
+  source?: string;
+  page?: number;
+}
+
+export interface RonaMemoryDocsStateSnapshot {
+  memories: RonaLtmMemoryNodeRecord[];
+  settings: RonaLtmSettingsRecord;
+  characters: Array<{ id: string; name: string; avatar?: string }>;
+  sessions?: Array<{ id: string; name: string; scope: 'solo' | 'group'; charId?: string }>;
+  documentsCount: number;
+  embeddingProvider?: string;
+}
+
+export interface RonaPresetToggleRecord {
+  id: string;
+  key: string;
+  label: string;
+  group: string;
+  enabled: boolean;
+  promptSnippet: string;
+  promptBlockId?: string;
+  kind?: 'boolean' | 'select' | 'text' | 'number' | 'divider' | 'group' | 'caption';
+  options?: string[];
+  value?: string;
+  multiSelect?: boolean;
+  hasPlusOption?: boolean;
+}
+
+export interface RonaPresetPromptBlockRecord {
+  id: string;
+  name: string;
+  role: string;
+  type?: string;
+  content: string;
+  enabled: boolean;
+}
+
+export interface RonaPresetRegexScriptRecord {
+  id: string;
+  name: string;
+  phase: 'editinput' | 'editoutput' | 'editdisplay' | 'editprocess';
+  pattern: string;
+  flags: string;
+  replacement: string;
+  enabled: boolean;
+}
+
+export interface RonaPresetSamplingOverridesRecord {
+  temperature?: number;
+  topP?: number;
+  topK?: number;
+  minP?: number;
+  repeatPenalty?: number;
+  frequencyPenalty?: number;
+  presencePenalty?: number;
+  maxTokens?: number;
+}
+
+export interface RonaPresetRecord {
+  id: string;
+  name: string;
+  sourceFormat?: 'risup' | 'risupreset' | 'json';
+  description: string;
+  systemTemplate: string;
+  postHistory: string;
+  toggles: RonaPresetToggleRecord[];
+  customToggleSpec?: string;
+  toggleValues?: Record<string, string>;
+  promptBlocks?: RonaPresetPromptBlockRecord[];
+  regexScripts: RonaPresetRegexScriptRecord[];
+  samplingOverrides?: RonaPresetSamplingOverridesRecord;
+  originalSamplingOverrides?: RonaPresetSamplingOverridesRecord;
+  updatedAt?: string;
+}
+
+export interface RonaPcServerConfigRecord {
+  pcServerEnabled: boolean;
+  pcServerBaseUrl: string;
+  pcServerAccessToken: string;
+  pcServerLlmActive: boolean;
+  pcServerImageActive: boolean;
+  pcServerLlmModelId?: string;
+  pcServerLlmModelLabel?: string;
+  pcServerSdModelId?: string;
+  pcServerSdModelLabel?: string;
+  desktopLlmTarget?: 'pc_cuda' | 'mobile_node' | 'cloud_api';
+  desktopImageTarget?: 'pc_cuda' | 'mobile_node' | 'remote_sd';
+  desktopAuxTarget?: 'local_cuda' | 'mobile_node' | 'same_as_main';
+  [key: string]: unknown;
+}
+
+export interface RonaMobileNodeConfigRecord {
+  enabled: boolean;
+  running?: boolean;
+  port?: number;
+  hostUrl?: string;
+  localIp?: string;
+  accessToken?: string;
+  allowLlm?: boolean;
+  allowImage?: boolean;
+  allowAux?: boolean;
+  connectedClients?: number;
+  peerUrl?: string;
+  peerToken?: string;
+  peerStatus?: Record<string, unknown> | null;
+  [key: string]: unknown;
+}
+
+export interface RonaDeviceSyncStatusRecord {
+  ok: boolean;
+  enabled: boolean;
+  syncing?: boolean;
+  lastSyncedAt?: string | null;
+  lastError?: string | null;
+  pcReachable?: boolean;
+  pendingChanges?: number;
+  autoSyncIntervalSec?: number;
+  summary?: Record<string, unknown>;
+  [key: string]: unknown;
+}
+
+export interface RonaDeviceSyncStateSnapshot {
+  isAndroid: boolean;
+  isDesktop: boolean;
+  pcConfig: RonaPcServerConfigRecord;
+  mobileNode: RonaMobileNodeConfigRecord;
+  syncStatus: RonaDeviceSyncStatusRecord;
+  pcAdminSnapshot?: Record<string, unknown> | null;
 }
 
 export interface RonaSdk {
@@ -2154,7 +2461,14 @@ export interface RonaSdk {
       sourceFileName?: string;
       syncToPc?: boolean;
       localVoiceId?: string;
-    }) => Promise<{ ok: boolean; localId?: string; pcVoiceId?: string; entry?: RonaVoiceBankEntry; error?: string }>;
+    }) => Promise<{
+      ok: boolean;
+      localId?: string;
+      pcVoiceId?: string;
+      savedFilePath?: string;
+      entry?: RonaVoiceBankEntry;
+      error?: string;
+    }>;
     deleteVoice: (voiceId: string | { voiceId: string; target?: 'local' | 'pc' | 'both' }) => Promise<{ ok: boolean; error?: string }>;
     listElevenLabsVoices: (params?: {
       apiKey?: string;
@@ -2179,10 +2493,16 @@ export interface RonaSdk {
       elevenLabsVoiceId?: string;
       localId?: string;
       pcVoiceId?: string;
+      savedFilePath?: string;
       name?: string;
       message?: string;
       error?: string;
     }>;
+    exportVoiceToDownloads: (params: {
+      voiceId: string;
+      source: 'local' | 'pc';
+    }) => Promise<{ ok: boolean; savedFilePath?: string; error?: string }>;
+    openVoicesFolder: () => Promise<{ ok: boolean; folderPath?: string; error?: string }>;
     getRouting: () => Promise<RonaVoiceRoutingConfig>;
     updateRouting: (patch: Partial<RonaVoiceRoutingConfig>) => Promise<RonaVoiceRoutingConfig>;
     previewSpeak: (payload: {
@@ -2268,6 +2588,130 @@ export interface RonaSdk {
       items?: Array<{ dataUrl: string; prompt?: string; model?: string; width?: number; height?: number }>;
       syncNative?: boolean;
     }) => Promise<{ ok: boolean; addedCount: number; gallery: RonaGalleryItem[] }>;
+  };
+  groupChat: {
+    getState: () => Promise<RonaGroupChatStateSnapshot>;
+    listSessions: () => Promise<RonaGroupChatSessionRecord[]>;
+    saveSession: (
+      session: RonaGroupChatSessionRecord
+    ) => Promise<{ ok: boolean; session: RonaGroupChatSessionRecord }>;
+    deleteSession: (id: string) => Promise<{ ok: boolean; deletedId: string }>;
+    listWorldviews: () => Promise<RonaGroupWorldviewRecord[]>;
+    saveWorldview: (
+      wv: RonaGroupWorldviewRecord
+    ) => Promise<{ ok: boolean; worldview: RonaGroupWorldviewRecord }>;
+    deleteWorldview: (id: string) => Promise<{ ok: boolean; deletedId: string }>;
+    runTurn: (params: RonaGroupChatRunTurnParams) => Promise<RonaGroupChatRunTurnResult>;
+    stopTurn: () => Promise<{ ok: boolean }>;
+    speakMessage: (params: {
+      messageId?: string;
+      text: string;
+      speakerCharId?: string;
+      stop?: boolean;
+    }) => Promise<{ ok: boolean; engineLabel?: string; error?: string }>;
+  };
+  memoryDocs: {
+    getMemoryState: () => Promise<RonaMemoryDocsStateSnapshot>;
+    upsertMemories: (
+      nodes: RonaLtmMemoryNodeRecord[]
+    ) => Promise<{ ok: boolean; count: number; memories: RonaLtmMemoryNodeRecord[] }>;
+    deleteMemories: (
+      ids: string[]
+    ) => Promise<{ ok: boolean; deletedCount: number; memories?: RonaLtmMemoryNodeRecord[] }>;
+    updateMemorySettings: (
+      patch: Partial<RonaLtmSettingsRecord>
+    ) => Promise<{ ok: boolean; settings: RonaLtmSettingsRecord }>;
+    consolidateNow: (params?: {
+      sessionId?: string;
+      scope?: 'solo' | 'group';
+      charId?: string;
+      force?: boolean;
+    }) => Promise<{
+      ok: boolean;
+      createdCount: number;
+      message?: string;
+      memories?: RonaLtmMemoryNodeRecord[];
+      error?: string;
+    }>;
+    listDocuments: () => Promise<RonaKnowledgeDocumentRecord[]>;
+    importDocument: (params: {
+      fileName: string;
+      mimeType: string;
+      base64Data: string;
+      title?: string;
+      scope?: 'global' | 'character' | 'worldview';
+      targetId?: string;
+    }) => Promise<{ ok: boolean; document?: RonaKnowledgeDocumentRecord; error?: string }>;
+    deleteDocument: (docId: string) => Promise<{ ok: boolean; deletedId: string }>;
+    searchKnowledge: (params: {
+      query: string;
+      topK?: number;
+      docId?: string;
+    }) => Promise<{
+      ok: boolean;
+      hits: RonaKnowledgeSearchHit[];
+      usedEmbedding?: boolean;
+      provider?: string;
+      error?: string;
+    }>;
+  };
+  presets: {
+    listPresets: () => Promise<RonaPresetRecord[]>;
+    getActivePresetId: () => Promise<string | null>;
+    setActivePresetId: (id: string | null) => Promise<{ ok: boolean; activePresetId: string | null }>;
+    savePreset: (
+      preset: Partial<RonaPresetRecord> & { name: string }
+    ) => Promise<{ ok: boolean; preset: RonaPresetRecord; isNew?: boolean }>;
+    deletePreset: (id: string) => Promise<{ ok: boolean; deletedId: string; activePresetId?: string | null }>;
+    importPresetJson: (
+      jsonText: string
+    ) => Promise<{ ok: boolean; preset?: RonaPresetRecord; error?: string }>;
+    exportPresetJson: (
+      id: string
+    ) => Promise<{ ok: boolean; fileName?: string; jsonText?: string; error?: string }>;
+  };
+  deviceSync: {
+    getState: () => Promise<RonaDeviceSyncStateSnapshot>;
+    updatePcServerConfig: (
+      patch: Partial<RonaPcServerConfigRecord>
+    ) => Promise<{ ok: boolean; pcConfig: RonaPcServerConfigRecord }>;
+    testPcConnection: () => Promise<{
+      ok: boolean;
+      reachable: boolean;
+      latencyMs?: number;
+      version?: string;
+      gpuName?: string;
+      state?: string;
+      message?: string;
+      error?: string;
+    }>;
+    getPcAdminSnapshot: () => Promise<{
+      ok: boolean;
+      reachable?: boolean;
+      snapshot?: Record<string, unknown> | null;
+      error?: string;
+    }>;
+    triggerPcRuntimeAction: (params: {
+      action: string;
+      target?: string;
+      payload?: Record<string, unknown>;
+      [key: string]: unknown;
+    }) => Promise<{ ok: boolean; message?: string; data?: unknown; error?: string }>;
+    triggerPcRemoteUpdate: (params?: {
+      action?: 'check' | 'start' | 'status' | 'restart';
+      channel?: string;
+      [key: string]: unknown;
+    }) => Promise<{ ok: boolean; status?: Record<string, unknown>; message?: string; error?: string }>;
+    getMobileNodeState: () => Promise<RonaMobileNodeConfigRecord>;
+    updateMobileNodeConfig: (
+      patch: Partial<RonaMobileNodeConfigRecord>
+    ) => Promise<{ ok: boolean; mobileNode: RonaMobileNodeConfigRecord; error?: string }>;
+    getSyncStatus: () => Promise<RonaDeviceSyncStatusRecord>;
+    runManualSync: (params?: {
+      direction?: 'both' | 'push' | 'pull';
+      categories?: string[];
+      [key: string]: unknown;
+    }) => Promise<{ ok: boolean; status?: RonaDeviceSyncStatusRecord; message?: string; error?: string }>;
   };
   storage: {
     get: <T = unknown>(key: string, opts?: RonaStorageOptions) => Promise<T | null>;
