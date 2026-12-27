@@ -182,7 +182,7 @@
       "latestVersion": "1.2.0",
       "downloadUrl": "https://github.com/Yun9409/rona-mod-workshop/releases/download/v1.2.0/rona-mod-workshop-v1.2.0.zip",
       "sizeBytes": 99358,
-      "sha256": "47aed5a4d6bab85d62a403cb26346eed1a1bdabddc2adce283fd247086031703",
+      "sha256": "35d3b2b72a16a7743fd1d56ee8ecab3bd405d4f177028f7adde702de540da77b",
       "minBridgeVersion": "1.4.0",
       "updatedAt": "2026-12-27T05:38:00Z"
     },
@@ -277,7 +277,7 @@
       "latestVersion": "1.2.0",
       "downloadUrl": "https://github.com/Yun9409/rona-mod-presets/releases/download/v1.2.0/rona-mod-presets-v1.2.0.zip",
       "sizeBytes": 87179,
-      "sha256": "811b4093e6cef6260124526da465b12decc2881c634ae5228f5b44d240ed81dd",
+      "sha256": "aa11ea94b73e13f89ed5457ca3258a2584161eb4f645ac33f348c2c66a0cfa16",
       "minBridgeVersion": "1.5.0",
       "updatedAt": "2026-12-27T05:38:00Z"
     },
