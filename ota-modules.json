@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-27T03:51:00Z",
+  "updatedAt": "2026-12-27T05:38:00Z",
   "modules": [
     {
       "id": "rona-mod-encoding",
@@ -179,12 +179,12 @@
       "slot": "workshop",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-workshop",
-      "latestVersion": "1.1.0",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-workshop/releases/download/v1.1.0/rona-mod-workshop-v1.1.0.zip",
-      "sizeBytes": 98932,
-      "sha256": "cac4db8b682f8cb26b17042c5848c0bdf57989d702e4fb8a75700725918dcc5e",
+      "latestVersion": "1.2.0",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-workshop/releases/download/v1.2.0/rona-mod-workshop-v1.2.0.zip",
+      "sizeBytes": 99358,
+      "sha256": "47aed5a4d6bab85d62a403cb26346eed1a1bdabddc2adce283fd247086031703",
       "minBridgeVersion": "1.4.0",
-      "updatedAt": "2026-12-27T03:50:37Z"
+      "updatedAt": "2026-12-27T05:38:00Z"
     },
     {
       "id": "rona-mod-model-hub",
@@ -274,12 +274,12 @@
       "slot": "presets",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-presets",
-      "latestVersion": "1.1.0",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-presets/releases/download/v1.1.0/rona-mod-presets-v1.1.0.zip",
-      "sizeBytes": 87151,
-      "sha256": "f46a70907f4c17fee20848c64b211376cd0cd3eb283b5056806c0d76285824fb",
+      "latestVersion": "1.2.0",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-presets/releases/download/v1.2.0/rona-mod-presets-v1.2.0.zip",
+      "sizeBytes": 87179,
+      "sha256": "811b4093e6cef6260124526da465b12decc2881c634ae5228f5b44d240ed81dd",
       "minBridgeVersion": "1.5.0",
-      "updatedAt": "2026-12-27T03:50:48Z"
+      "updatedAt": "2026-12-27T05:38:00Z"
     },
     {
       "id": "rona-mod-device-sync",
