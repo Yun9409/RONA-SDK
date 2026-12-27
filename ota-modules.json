@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-27T18:18:46Z",
+  "updatedAt": "2026-12-27T19:58:01Z",
   "modules": [
     {
       "id": "rona-mod-encoding",
@@ -49,12 +49,12 @@
       "slot": "lana",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-lana",
-      "latestVersion": "1.1.40",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-lana/releases/download/v1.1.40/rona-mod-lana-v1.1.40.zip",
-      "sizeBytes": 209645,
-      "sha256": "d202aecfd834e554d84b31ba5af738d9499e35ff95d22dd67dc0673b91943a6d",
+      "latestVersion": "1.1.41",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-lana/releases/download/v1.1.41/rona-mod-lana-v1.1.41.zip",
+      "sizeBytes": 211274,
+      "sha256": "4eccae04d7618f1f63b01a8f300cf374eccd47fbcc7a95530d4047b219bde791",
       "minBridgeVersion": "1.2.0",
-      "updatedAt": "2026-12-27T18:18:46Z"
+      "updatedAt": "2026-12-27T19:57:27Z"
     },
     {
       "id": "rona-mod-media",
@@ -86,12 +86,12 @@
       "slot": "voice-studio",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-voice-studio",
-      "latestVersion": "1.8.0",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-voice-studio/releases/download/v1.8.0/rona-mod-voice-studio-v1.8.0.zip",
-      "sizeBytes": 109052,
-      "sha256": "9d07881eba76579d8c8045ef260c9085cb54d32bb019af8605641ae12f4ced69",
+      "latestVersion": "1.8.1",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-voice-studio/releases/download/v1.8.1/rona-mod-voice-studio-v1.8.1.zip",
+      "sizeBytes": 109207,
+      "sha256": "d27634085dc88c2aa381f1b56bdd7f84a8474afce36288959a3d1e858ba7c9f6",
       "minBridgeVersion": "1.5.1",
-      "updatedAt": "2026-12-27T14:53:54Z"
+      "updatedAt": "2026-12-27T19:57:31Z"
     },
     {
       "id": "rona-mod-aicore-lab",
@@ -274,12 +274,12 @@
       "slot": "presets",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-presets",
-      "latestVersion": "1.2.3",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-presets/releases/download/v1.2.3/rona-mod-presets-v1.2.3.zip",
-      "sizeBytes": 87304,
-      "sha256": "a69e1ca1516bae27d06394cfecfa463abf277f08bc52dfed127e0a0f5fd3adfe",
+      "latestVersion": "1.2.4",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-presets/releases/download/v1.2.4/rona-mod-presets-v1.2.4.zip",
+      "sizeBytes": 87923,
+      "sha256": "f323d5a847fcd5c9351dd3c7d4458280b19dfd819fbe481af4c75950daeaeeb4",
       "minBridgeVersion": "1.5.0",
-      "updatedAt": "2026-12-27T18:18:44Z"
+      "updatedAt": "2026-12-27T19:57:23Z"
     },
     {
       "id": "rona-mod-device-sync",
