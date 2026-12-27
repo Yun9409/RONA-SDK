@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-27T05:38:00Z",
+  "updatedAt": "2026-12-27T07:57:21Z",
   "modules": [
     {
       "id": "rona-mod-encoding",
@@ -78,7 +78,7 @@
       "id": "rona-mod-voice-studio",
       "name": "보이스 스튜디오",
       "tagline": "내 목소리 · 일레븐랩스 · 기본 한국어 목소리",
-      "description": "기기에서 바로 무료로 내 목소리를 만들고 저장·재생하며, 일레븐랩스 목소리와 기본 한국어 목소리를 한눈에 관리하는 보이스 스튜디오",
+      "description": "내 목소리를 만들고 저장·재생하며, PC 추론 환경 정보·발음 테스트·음성 세부 조정·일레븐랩스 연동을 한눈에 관리하는 보이스 스튜디오",
       "icon": "mic",
       "accent": "#0EA5E9",
       "category": "voice",
@@ -86,12 +86,12 @@
       "slot": "voice-studio",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-voice-studio",
-      "latestVersion": "1.4.0",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-voice-studio/releases/download/v1.4.0/rona-mod-voice-studio-v1.4.0.zip",
-      "sizeBytes": 94389,
-      "sha256": "59749577d1a8d9ae5150af14333f8bfbe1f92d8d4d8087532fc9578808b7461d",
+      "latestVersion": "1.5.0",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-voice-studio/releases/download/v1.5.0/rona-mod-voice-studio-v1.5.0.zip",
+      "sizeBytes": 102329,
+      "sha256": "a833ab49ee7092bc35ed76c17cb87b921c7709cd531ac19b1db0c1c26d787e0a",
       "minBridgeVersion": "1.5.1",
-      "updatedAt": "2026-12-27T03:50:28Z"
+      "updatedAt": "2026-12-27T07:57:21Z"
     },
     {
       "id": "rona-mod-aicore-lab",
