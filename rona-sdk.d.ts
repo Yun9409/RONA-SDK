@@ -1443,10 +1443,14 @@ export type RonaVoiceTtsProvider =
   | 'browser_web_speech';
 
 export type RonaElevenLabsModelChoice =
+  | 'eleven_v4'
+  | 'eleven_v4_turbo'
+  | 'eleven_v3'
+  | 'eleven_v3_conversational'
   | 'eleven_flash_v2_5'
-  | 'eleven_turbo_v2_5'
   | 'eleven_multilingual_v2'
-  | 'eleven_v3';
+  | 'eleven_turbo_v2_5'
+  | (string & {});
 
 export type RonaSpeechQuoteFilterChoice = 'none' | 'double' | 'single' | 'both';
 
@@ -1485,6 +1489,21 @@ export interface RonaVoiceRoutingConfig {
   elevenLabsVoiceId: string;
   elevenLabsVoiceName?: string;
   elevenLabsModelId: RonaElevenLabsModelChoice;
+  elevenLabsAudioTagsEnabled?: boolean;
+  elevenLabsStability?: number;
+  elevenLabsSimilarityBoost?: number;
+  elevenLabsStyle?: number;
+}
+
+export interface RonaElevenLabsModelInfo {
+  id: string;
+  name: string;
+  label: string;
+  description?: string;
+  supportsAudioTags: boolean;
+  voiceSettingsMode: 'v4' | 'v3' | 'v2';
+  languagesCount?: number;
+  isDynamic?: boolean;
 }
 
 export interface RonaElevenLabsAccountVoice {
@@ -2486,6 +2505,15 @@ export interface RonaSdk {
       voices: RonaElevenLabsAccountVoice[];
       totalCount?: number;
       cached?: boolean;
+      error?: string;
+    }>;
+    listElevenLabsModels?: (params?: {
+      apiKey?: string;
+      forceRefresh?: boolean;
+    }) => Promise<{
+      ok: boolean;
+      models: RonaElevenLabsModelInfo[];
+      source: 'api' | 'cache' | 'static';
       error?: string;
     }>;
     pullElevenLabs: (payload: {
