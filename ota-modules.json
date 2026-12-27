@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-26T19:10:30Z",
+  "updatedAt": "2026-12-27T03:51:00Z",
   "modules": [
     {
       "id": "rona-mod-encoding",
@@ -77,8 +77,8 @@
     {
       "id": "rona-mod-voice-studio",
       "name": "보이스 스튜디오",
-      "tagline": "모바일·PC 무료 음성 복제 · 일레븐랩스 · 오프라인 한국어 화자",
-      "description": "휴대폰 단독 및 PC 무료 ZONOS3-Mini 음성 복제와 실제 WAV 저장, 일레븐랩스 보유 보이스 즉시 장착, 오프라인 Supertonic-3 한국어 화자 10종 및 음성 모델 팩 관리",
+      "tagline": "내 목소리 · 일레븐랩스 · 기본 한국어 목소리",
+      "description": "기기에서 바로 무료로 내 목소리를 만들고 저장·재생하며, 일레븐랩스 목소리와 기본 한국어 목소리를 한눈에 관리하는 보이스 스튜디오",
       "icon": "mic",
       "accent": "#0EA5E9",
       "category": "voice",
@@ -86,12 +86,12 @@
       "slot": "voice-studio",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-voice-studio",
-      "latestVersion": "1.3.0",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-voice-studio/releases/download/v1.3.0/rona-mod-voice-studio-v1.3.0.zip",
-      "sizeBytes": 100814,
-      "sha256": "fa46b953286973b6a78104b40d197c4d81dfa61f218074046e7371ae8fcf5248",
+      "latestVersion": "1.4.0",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-voice-studio/releases/download/v1.4.0/rona-mod-voice-studio-v1.4.0.zip",
+      "sizeBytes": 94389,
+      "sha256": "59749577d1a8d9ae5150af14333f8bfbe1f92d8d4d8087532fc9578808b7461d",
       "minBridgeVersion": "1.5.1",
-      "updatedAt": "2026-12-26T19:55:20Z"
+      "updatedAt": "2026-12-27T03:50:28Z"
     },
     {
       "id": "rona-mod-aicore-lab",
@@ -170,8 +170,8 @@
     {
       "id": "rona-mod-workshop",
       "name": "공방",
-      "tagline": "캐릭터 카드 · 로어북 · 코파일럿 제작",
-      "description": "캐릭터 카드 생성·편집, 카드 가져오기·내보내기, 로어북 관리, AI 코파일럿 초안 생성 및 보이스 연결 공방",
+      "tagline": "AI 상담 캐릭터·세계관·로어북 제작 공방",
+      "description": "AI 상담으로 캐릭터·세계관·로어북을 대화하며 자동 작성하고, 카드 편집·가져오기·내보내기 및 목소리 연결을 지원하는 공방",
       "icon": "book",
       "accent": "#F59E0B",
       "category": "creative",
@@ -179,12 +179,12 @@
       "slot": "workshop",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-workshop",
-      "latestVersion": "1.0.0",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-workshop/releases/download/v1.0.0/rona-mod-workshop-v1.0.0.zip",
-      "sizeBytes": 92282,
-      "sha256": "d6e6a7101f597d14087f54c38cf5d38a7874037405f834c241426422d5f2ac9b",
+      "latestVersion": "1.1.0",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-workshop/releases/download/v1.1.0/rona-mod-workshop-v1.1.0.zip",
+      "sizeBytes": 98932,
+      "sha256": "cac4db8b682f8cb26b17042c5848c0bdf57989d702e4fb8a75700725918dcc5e",
       "minBridgeVersion": "1.4.0",
-      "updatedAt": "2026-12-26T18:30:21Z"
+      "updatedAt": "2026-12-27T03:50:37Z"
     },
     {
       "id": "rona-mod-model-hub",
@@ -265,8 +265,8 @@
     {
       "id": "rona-mod-presets",
       "name": "프리셋",
-      "tagline": "프롬프트 블록 · 샘플링 수치 · 정규식 편집",
-      "description": "대화 프롬프트 블록 순서 편집, 샘플링 수치 조절, 토글 옵션, 금지어·정규식 치환 및 JSON 가져오기·내보내기 모듈",
+      "tagline": "드롭다운 프리셋 전환 · 프롬프트 · 샘플링 편집",
+      "description": "프리셋 드롭다운 빠른 전환, 프롬프트 블록 순서 편집, 샘플링 수치 조절, 토글 옵션 및 금지어·치환 규칙 관리",
       "icon": "sliders",
       "accent": "#10B981",
       "category": "tools",
@@ -274,12 +274,12 @@
       "slot": "presets",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-presets",
-      "latestVersion": "1.0.0",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-presets/releases/download/v1.0.0/rona-mod-presets-v1.0.0.zip",
-      "sizeBytes": 86388,
-      "sha256": "0add144c6f9caaac6086f2890d2e70eb41f2f3bec42321a97a3bd8a2b2409369",
+      "latestVersion": "1.1.0",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-presets/releases/download/v1.1.0/rona-mod-presets-v1.1.0.zip",
+      "sizeBytes": 87151,
+      "sha256": "f46a70907f4c17fee20848c64b211376cd0cd3eb283b5056806c0d76285824fb",
       "minBridgeVersion": "1.5.0",
-      "updatedAt": "2026-12-26T19:09:13Z"
+      "updatedAt": "2026-12-27T03:50:48Z"
     },
     {
       "id": "rona-mod-device-sync",
