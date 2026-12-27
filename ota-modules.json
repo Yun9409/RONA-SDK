@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-27T14:53:54Z",
+  "updatedAt": "2026-12-27T17:34:44Z",
   "modules": [
     {
       "id": "rona-mod-encoding",
@@ -49,12 +49,12 @@
       "slot": "lana",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-lana",
-      "latestVersion": "1.1.38",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-lana/releases/download/v1.1.38/rona-mod-lana-v1.1.38.zip",
-      "sizeBytes": 208608,
-      "sha256": "5319f05b01b8fad1a8b201a31c5c0495e1170521e9ecbfdcad3edc5509db2504",
+      "latestVersion": "1.1.39",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-lana/releases/download/v1.1.39/rona-mod-lana-v1.1.39.zip",
+      "sizeBytes": 209752,
+      "sha256": "116db492417cef01824ccddbbb2553b8fd7676b2bdc944682ce631a01060b056",
       "minBridgeVersion": "1.2.0",
-      "updatedAt": "2026-12-27T13:56:00Z"
+      "updatedAt": "2026-12-27T17:34:44Z"
     },
     {
       "id": "rona-mod-media",
@@ -274,12 +274,12 @@
       "slot": "presets",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-presets",
-      "latestVersion": "1.2.1",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-presets/releases/download/v1.2.1/rona-mod-presets-v1.2.1.zip",
-      "sizeBytes": 87267,
-      "sha256": "5a8afcd649a89fa954885eecdf66036bbbe3dee3d64abcf51f540c8374a19306",
+      "latestVersion": "1.2.2",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-presets/releases/download/v1.2.2/rona-mod-presets-v1.2.2.zip",
+      "sizeBytes": 87323,
+      "sha256": "9708468066b9cfd6a1759b4d5afe8e2b75809a950b720faf284843f6799568ae",
       "minBridgeVersion": "1.5.0",
-      "updatedAt": "2026-12-27T12:53:20Z"
+      "updatedAt": "2026-12-27T17:34:39Z"
     },
     {
       "id": "rona-mod-device-sync",
