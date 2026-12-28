@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-27T22:02:10Z",
+  "updatedAt": "2026-12-28T01:22:26Z",
   "modules": [
     {
       "id": "rona-mod-encoding",
@@ -86,12 +86,12 @@
       "slot": "voice-studio",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-voice-studio",
-      "latestVersion": "1.8.1",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-voice-studio/releases/download/v1.8.1/rona-mod-voice-studio-v1.8.1.zip",
-      "sizeBytes": 109207,
-      "sha256": "d27634085dc88c2aa381f1b56bdd7f84a8474afce36288959a3d1e858ba7c9f6",
+      "latestVersion": "1.8.2",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-voice-studio/releases/download/v1.8.2/rona-mod-voice-studio-v1.8.2.zip",
+      "sizeBytes": 110421,
+      "sha256": "117b6f0c23a547cab797b52327e4f6fbbb45563d055c3f36042e30fef8475e40",
       "minBridgeVersion": "1.5.1",
-      "updatedAt": "2026-12-27T19:57:31Z"
+      "updatedAt": "2026-12-28T01:22:26Z"
     },
     {
       "id": "rona-mod-aicore-lab",
