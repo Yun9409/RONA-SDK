@@ -51,8 +51,8 @@
       "repo": "Yun9409/rona-mod-lana",
       "latestVersion": "1.1.43",
       "downloadUrl": "https://github.com/Yun9409/rona-mod-lana/releases/download/v1.1.43/rona-mod-lana-v1.1.43.zip",
-      "sizeBytes": 212220,
-      "sha256": "3cc32f8686c283881961ac812e930f4b24431c33a3c3ef6b3fa44833c2a9d043",
+      "sizeBytes": 212213,
+      "sha256": "cfccff314e359ddd466f8433ff38bb8ebae7a432343770e73470458cbd951e81",
       "minBridgeVersion": "1.2.0",
       "updatedAt": "2026-12-28T10:18:30Z"
     },
@@ -88,8 +88,8 @@
       "repo": "Yun9409/rona-mod-voice-studio",
       "latestVersion": "1.8.4",
       "downloadUrl": "https://github.com/Yun9409/rona-mod-voice-studio/releases/download/v1.8.4/rona-mod-voice-studio-v1.8.4.zip",
-      "sizeBytes": 111632,
-      "sha256": "597a056f219834dae5e89b871a7bd1c4aa19f31cfdca00ebc2eea9e2044bc6ea",
+      "sizeBytes": 111626,
+      "sha256": "fdf1f20bfcba9e939b97fa80ced422df7aff058da5a19ecedfd1c566c233909a",
       "minBridgeVersion": "1.5.1",
       "updatedAt": "2026-12-28T10:18:30Z"
     },
@@ -201,7 +201,7 @@
       "latestVersion": "1.0.1",
       "downloadUrl": "https://github.com/Yun9409/rona-mod-model-hub/releases/download/v1.0.1/rona-mod-model-hub-v1.0.1.zip",
       "sizeBytes": 90831,
-      "sha256": "6c53e626d5aed59a75ef95d88ac7581c3551c64c26636ad1322b1c4e71a85e5b",
+      "sha256": "48e347c702f0bf259b1dd5f4e0ce292f2c93e664b2b126d68df4b57fcb6ad4d4",
       "minBridgeVersion": "1.4.0",
       "updatedAt": "2026-12-28T10:18:30Z"
     },
