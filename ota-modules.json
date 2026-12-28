@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-28T01:43:57Z",
+  "updatedAt": "2026-12-28T01:48:13Z",
   "modules": [
     {
       "id": "rona-mod-encoding",
@@ -33,10 +33,10 @@
       "repo": "Yun9409/rona-mod-game",
       "latestVersion": "1.0.8",
       "downloadUrl": "https://github.com/Yun9409/rona-mod-game/releases/download/v1.0.8/rona-mod-game-v1.0.8.zip",
-      "sizeBytes": 92594,
-      "sha256": "44263ca6037da26c7333d396bdf71b58551d6d157945a9fdd5af063e330a629f",
+      "sizeBytes": 92587,
+      "sha256": "1865a9b281584332c4bbdfdec01e8984af87224634c01993f967eed937d07942",
       "minBridgeVersion": "1.2.0",
-      "updatedAt": "2026-12-28T01:43:57Z"
+      "updatedAt": "2026-12-28T01:48:13Z"
     },
     {
       "id": "rona-mod-lana",
@@ -182,9 +182,9 @@
       "latestVersion": "1.3.1",
       "downloadUrl": "https://github.com/Yun9409/rona-mod-workshop/releases/download/v1.3.1/rona-mod-workshop-v1.3.1.zip",
       "sizeBytes": 101062,
-      "sha256": "59e7147b3e318685edc6616f66d7e622c62cb6517129c0da356cbabd081b8dfe",
+      "sha256": "4fdcc1af0bbf64a08da17088592fb2b604c495dc69bd6a5346f611afe89f4d60",
       "minBridgeVersion": "1.4.0",
-      "updatedAt": "2026-12-28T01:43:57Z"
+      "updatedAt": "2026-12-28T01:48:13Z"
     },
     {
       "id": "rona-mod-model-hub",
