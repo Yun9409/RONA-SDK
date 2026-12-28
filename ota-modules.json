@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-28T01:22:26Z",
+  "updatedAt": "2026-12-28T01:43:57Z",
   "modules": [
     {
       "id": "rona-mod-encoding",
@@ -31,12 +31,12 @@
       "slot": "game-player",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-game",
-      "latestVersion": "1.0.7",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-game/releases/download/v1.0.7/rona-mod-game-v1.0.7.zip",
-      "sizeBytes": 92453,
-      "sha256": "a7e545643a7008b01a1f9709ba4dfebc0723cb19be8c5e59d06a2e2838bf0364",
+      "latestVersion": "1.0.8",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-game/releases/download/v1.0.8/rona-mod-game-v1.0.8.zip",
+      "sizeBytes": 92594,
+      "sha256": "44263ca6037da26c7333d396bdf71b58551d6d157945a9fdd5af063e330a629f",
       "minBridgeVersion": "1.2.0",
-      "updatedAt": "2026-12-23T04:01:00Z"
+      "updatedAt": "2026-12-28T01:43:57Z"
     },
     {
       "id": "rona-mod-lana",
@@ -179,12 +179,12 @@
       "slot": "workshop",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-workshop",
-      "latestVersion": "1.3.0",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-workshop/releases/download/v1.3.0/rona-mod-workshop-v1.3.0.zip",
-      "sizeBytes": 99794,
-      "sha256": "0b605c24b58638d0eef10772d0a3fd8148ee13e88c89f9018d51be8810b801d9",
+      "latestVersion": "1.3.1",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-workshop/releases/download/v1.3.1/rona-mod-workshop-v1.3.1.zip",
+      "sizeBytes": 101062,
+      "sha256": "59e7147b3e318685edc6616f66d7e622c62cb6517129c0da356cbabd081b8dfe",
       "minBridgeVersion": "1.4.0",
-      "updatedAt": "2026-12-27T12:53:20Z"
+      "updatedAt": "2026-12-28T01:43:57Z"
     },
     {
       "id": "rona-mod-model-hub",
