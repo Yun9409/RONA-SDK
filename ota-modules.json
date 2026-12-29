@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-29T03:32:37Z",
+  "updatedAt": "2026-12-29T09:47:54Z",
   "modules": [
     {
       "id": "rona-mod-encoding",
@@ -77,8 +77,8 @@
     {
       "id": "rona-mod-voice-studio",
       "name": "보이스 스튜디오",
-      "tagline": "내 목소리 · 일레븐랩스 · 기본 한국어 목소리",
-      "description": "이 폰과 연결된 PC 중 목소리 생성 위치를 선택하고, 내 목소리 보관함·발음 테스트·음성 세부 조정·일레븐랩스 연동을 한눈에 관리하는 보이스 스튜디오",
+      "tagline": "내 목소리 · 보이스 제작 · 외부 보이스",
+      "description": "Qwen3-TTS 1.7B 목소리 복제·보이스 디자인·커스텀 보이스 제작과 내 보이스 보관함, 외부 보이스 연동을 한 화면에서 관리하는 보이스 스튜디오",
       "icon": "mic",
       "accent": "#0EA5E9",
       "category": "voice",
@@ -86,12 +86,12 @@
       "slot": "voice-studio",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-voice-studio",
-      "latestVersion": "1.8.5",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-voice-studio/releases/download/v1.8.5/rona-mod-voice-studio-v1.8.5.zip",
-      "sizeBytes": 112038,
-      "sha256": "9118686301507882a88993fb472392ebf86b30cee4146d69c75f1c4775e9eed3",
+      "latestVersion": "1.8.6",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-voice-studio/releases/download/v1.8.6/rona-mod-voice-studio-v1.8.6.zip",
+      "sizeBytes": 112843,
+      "sha256": "2847b4438caa2ebf9764a4d755397a59024725b16584cd907a9f6864b17f4665",
       "minBridgeVersion": "1.5.1",
-      "updatedAt": "2026-12-29T01:57:26Z"
+      "updatedAt": "2026-12-29T09:47:54Z"
     },
     {
       "id": "rona-mod-aicore-lab",

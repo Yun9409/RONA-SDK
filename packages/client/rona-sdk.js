@@ -162,6 +162,10 @@ export function createVoiceClient(ronaInstance) {
     getRouting: () => invokeHostDomainMethod('voice', 'getRouting', [], null, ronaInstance),
     updateRouting: (patch) =>
       invokeHostDomainMethod('voice', 'updateRouting', [patch], patch || {}, ronaInstance),
+    designVoice: (payload) =>
+      invokeHostDomainMethod('voice', 'designVoice', [payload], payload || {}, ronaInstance),
+    synthesizeCustomVoice: (payload) =>
+      invokeHostDomainMethod('voice', 'synthesizeCustomVoice', [payload], payload || {}, ronaInstance),
     previewSpeak: (payload) =>
       invokeHostDomainMethod('voice', 'previewSpeak', [payload], payload || {}, ronaInstance),
     stopSpeak: () => invokeHostDomainMethod('voice', 'stopSpeak', [], null, ronaInstance),
