@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-29T10:37:01Z",
+  "updatedAt": "2026-12-29T16:24:23Z",
   "modules": [
     {
       "id": "rona-mod-encoding",
@@ -49,12 +49,12 @@
       "slot": "lana",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-lana",
-      "latestVersion": "1.1.45",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-lana/releases/download/v1.1.45/rona-mod-lana-v1.1.45.zip",
-      "sizeBytes": 213769,
-      "sha256": "f9b4600772a9b87f2e3f0ba3acb72e583e1804bedfa6ce1bcb70972ab79aef3b",
+      "latestVersion": "1.1.46",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-lana/releases/download/v1.1.46/rona-mod-lana-v1.1.46.zip",
+      "sizeBytes": 213872,
+      "sha256": "7c891a4d8a5765a2ed2ac0983fafa7369e8bcba6cd1b129b0fe8dc8bb08fa1ed",
       "minBridgeVersion": "1.5.1",
-      "updatedAt": "2026-12-29T03:32:37Z"
+      "updatedAt": "2026-12-29T16:24:23Z"
     },
     {
       "id": "rona-mod-media",
@@ -86,12 +86,12 @@
       "slot": "voice-studio",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-voice-studio",
-      "latestVersion": "1.8.8",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-voice-studio/releases/download/v1.8.8/rona-mod-voice-studio-v1.8.8.zip",
-      "sizeBytes": 116979,
-      "sha256": "c61413aaaa658e6852a94d6a7459987dda51905a69981cc006c2f4a27c71148a",
+      "latestVersion": "1.8.9",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-voice-studio/releases/download/v1.8.9/rona-mod-voice-studio-v1.8.9.zip",
+      "sizeBytes": 117174,
+      "sha256": "ec9844ff9cdeae419411c85e30de4daf8fc4de4de8c1861e6fea7f1162e2047c",
       "minBridgeVersion": "1.5.1",
-      "updatedAt": "2026-12-29T14:25:46Z"
+      "updatedAt": "2026-12-29T16:24:16Z"
     },
     {
       "id": "rona-mod-aicore-lab",
