@@ -94,6 +94,7 @@ function invokePostMessageRpc(method, params, timeoutMs = 30000) {
     }, Math.max(500, timeoutMs));
 
     const onMessage = (event) => {
+      if (event.source !== window.parent) return;
       const data = event && event.data;
       if (!data || data.__ronaRpcRes !== true || data.requestId !== requestId) return;
       clearTimeout(timer);

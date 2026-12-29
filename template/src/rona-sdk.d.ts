@@ -1,12 +1,13 @@
-// RONA SDK Official TypeScript Declarations (v1.5.0)
-// Host Bridge Protocol: window.rona (bridgeVersion "1.5.0")
+// RONA SDK Official TypeScript Declarations (v1.5.1)
+// Host Bridge Protocol: window.rona (bridgeVersion "1.5.1")
 
-export const RONA_SDK_VERSION = '1.5.0' as const;
-export const RONA_BRIDGE_VERSION = '1.5.0' as const;
+export const RONA_SDK_VERSION = '1.5.1' as const;
+export const RONA_BRIDGE_VERSION = '1.5.1' as const;
 
 export type RonaPermission =
   | 'llm'
   | 'images'
+  | 'videos'
   | 'gallery'
   | 'memories'
   | 'memory'
@@ -30,7 +31,8 @@ export type RonaPermission =
   | 'rag'
   | 'group_chat'
   | 'presets'
-  | 'device_sync';
+  | 'device_sync'
+  | 'asset_studio';
 
 export type RonaExtensionPermission = RonaPermission;
 
@@ -53,7 +55,8 @@ export type RonaModuleSlot =
   | 'workshop'
   | 'group_chat'
   | 'presets'
-  | 'device_sync';
+  | 'device_sync'
+  | 'asset_studio';
 
 export type RonaExtensionSlot = RonaModuleSlot;
 
@@ -74,6 +77,15 @@ export interface RonaServiceDescriptor {
   name: string;
   description?: string;
   version?: string;
+}
+
+export interface RonaCompanionPackageSpec {
+  id?: string;
+  kind: 'tag_data' | 'data' | 'engine' | 'bundle';
+  label?: string;
+  downloadUrl?: string;
+  version?: string;
+  sizeBytes?: number;
 }
 
 export interface RonaExtensionManifest {
@@ -98,6 +110,7 @@ export interface RonaExtensionManifest {
   minBridgeVersion?: string;
   permissions?: RonaPermission[];
   providers?: Array<Omit<RonaServiceDescriptor, 'extensionId'>>;
+  companionPackages?: RonaCompanionPackageSpec[];
 }
 
 export interface RonaOtaModuleCatalogEntry {
@@ -133,7 +146,9 @@ export interface RonaHostInfo {
   sdkVersion: string;
   bridgeVersion: string;
   platform: 'android' | 'web';
+  isDesktop?: boolean;
   theme: RonaThemeMode;
+  palette?: 'arona' | 'plana';
   themeMode: 'system' | 'light' | 'dark';
   language: string;
   extensionId: string;
@@ -205,6 +220,13 @@ export interface RonaImageProgress {
   exitCode?: number;
   stage?: string;
   stageElapsedMs?: number;
+  stageTeMs?: number;
+  stageDitMs?: number;
+  stageHiresMs?: number;
+  hiresMs?: number;
+  stageVaeMs?: number;
+  stageUpscaleMs?: number;
+  upscaleMs?: number;
   lastLogAgeMs?: number;
   httpStatus?: number;
   accelerator?: string;
@@ -218,6 +240,8 @@ export interface RonaImageProgress {
     model: string;
     backend: string;
     elapsedMs: number;
+    width?: number;
+    height?: number;
     galleryItemId?: string;
     timingSummary?: string;
     batchIndex: number;
@@ -242,11 +266,17 @@ export interface RonaSdLogsSnapshot {
   stageElapsedMs: number;
   teStartedAtMs: number;
   ditStartedAtMs: number;
+  hiresStartedAtMs?: number;
   vaeStartedAtMs: number;
+  upscaleStartedAtMs?: number;
   stageTeMs: number;
   stageDitMs: number;
   stageDitSteps: number;
+  stageHiresMs?: number;
+  hiresMs?: number;
   stageVaeMs: number;
+  stageUpscaleMs?: number;
+  upscaleMs?: number;
   lastLog: string;
   lastLogAgeMs: number;
   lastPollHttpStatus: number;
@@ -292,10 +322,22 @@ export interface RonaImageGenerateRequest {
   vaeTileSize?: number;
   promptPrefixId?: string;
   promptPrefixText?: string;
+  promptSuffixText?: string;
   loras?: RonaLoraInput[];
   initImageDataUrl?: string;
   denoisingStrength?: number;
   batchCount?: number;
+  batchSeeds?: number[];
+  hiresFixEnabled?: boolean;
+  hiresFixScale?: 1.5 | 2;
+  hiresFixDenoise?: number;
+  hiresFixSteps?: number;
+  hiresFixUpscaler?: string;
+  hiresUpscaleMode?: 'latent' | 'esrgan';
+  autoUpscale?: boolean;
+  autoUpscaleScale?: 2 | 4;
+  hiresUpscalerModel?: string;
+  hiresTileSize?: number;
   saveToGallery?: boolean;
   signal?: AbortSignal;
   onProgress?: (progress: RonaImageProgress) => void;
@@ -306,138 +348,15 @@ export interface RonaImageGenerateResponse {
   seed: number;
   model: string;
   backend: string;
+  width?: number;
+  height?: number;
   galleryItemId?: string;
   timingSummary?: string;
+  accelerator?: string;
   elapsedMs?: number;
   batchCompleted?: number;
   batchTotal?: number;
   cancelled?: boolean;
-}
-
-export type RonaVideoExecutionMode = 'local' | 'server' | 'external_api';
-export type RonaVideoInputMode = 't2v' | 'i2v';
-export type RonaVideoFramingMode = 'contain_pad' | 'crop_frame' | 'match_source';
-
-export interface RonaVideoFramingConfig {
-  fitMode: RonaVideoFramingMode;
-  padColor?: string;
-  panX?: number;
-  panY?: number;
-  zoom?: number;
-  sourceWidth?: number;
-  sourceHeight?: number;
-}
-
-export interface RonaVideoBackendCapability {
-  mode: RonaVideoExecutionMode;
-  label: string;
-  ready: boolean;
-  status: 'not_connected' | 'model_missing' | 'preparing' | 'ready';
-  message: string;
-  detectedModels?: string[];
-  missingComponents?: string[];
-  availableModels?: Array<{
-    id: string;
-    name: string;
-    modelKey?: string;
-    ready: boolean;
-    missingComponents?: string[];
-  }>;
-}
-
-export interface RonaVideoRecommendedModel {
-  id: string;
-  repoId: string;
-  modelKey: 'neodragon' | 'wan22_5b' | 'wan22_14b' | 'minimax_h3';
-  title: string;
-  searchQuery: string;
-  taskBadge: 'T2V+I2V' | 'I2V' | 'T2V' | 'V2V' | '영상+오디오';
-  pipelineTags: Array<'text-to-video' | 'image-to-video' | 'video-to-video'>;
-  envBadge: string;
-  envTier: 'mobile_local' | 'pc_high_spec';
-  isGguf: boolean;
-  approxSizeLabel: string;
-  summary: string;
-  specCaution: string;
-}
-
-export interface RonaVideoCapabilitiesSnapshot {
-  backends: RonaVideoBackendCapability[];
-  recommendedModels?: RonaVideoRecommendedModel[];
-}
-
-export interface RonaVideoProgress {
-  phase: string;
-  percent?: number;
-  step?: number;
-  totalSteps?: number;
-  stage?: string;
-  previewDataUrl?: string;
-  elapsedMs?: number;
-  chunkIndex?: number;
-  totalChunks?: number;
-  framesDone?: number;
-  targetFrames?: number;
-  stageTimings?: {
-    teMs?: number;
-    ditMs?: number;
-    vaeMs?: number;
-    encodeMs?: number;
-    totalMs?: number;
-  };
-}
-
-export interface RonaVideoGenerateRequest {
-  mode: RonaVideoExecutionMode;
-  inputMode: RonaVideoInputMode;
-  prompt: string;
-  negativePrompt?: string;
-  modelPreset?: string;
-  width: number;
-  height: number;
-  durationSec: number;
-  fps: number;
-  targetFrames?: number;
-  steps?: number;
-  cfgScale?: number;
-  seed?: number;
-  initImageDataUrl?: string;
-  framing?: RonaVideoFramingConfig;
-  externalApi?: { endpointUrl?: string; model?: string };
-  signal?: AbortSignal;
-  onProgress?: (progress: RonaVideoProgress) => void;
-}
-
-export interface RonaVideoGenerateResponse {
-  ok: boolean;
-  ready: boolean;
-  status: 'not_connected' | 'model_missing' | 'preparing' | 'done' | 'error' | 'cancelled';
-  mode: RonaVideoExecutionMode;
-  message: string;
-  videoUrl?: string;
-  mimeType?: string;
-  width?: number;
-  height?: number;
-  internalWidth?: number;
-  internalHeight?: number;
-  fps?: number;
-  frameCount?: number;
-  chunks?: number;
-  durationSec?: number;
-  elapsedSec?: number;
-  nativePath?: string;
-  fileName?: string;
-  galleryItemId?: string;
-  seed?: number;
-  model?: string;
-  elapsedMs?: number;
-  stageTimings?: {
-    teMs?: number;
-    ditMs?: number;
-    vaeMs?: number;
-    encodeMs?: number;
-    totalMs?: number;
-  };
 }
 
 export type RonaServerModelCategory =
@@ -540,6 +459,8 @@ export interface RonaSdModelSummary {
   checkpointPath?: string;
   ditModelPath?: string;
   vaePath?: string;
+  taePath?: string;
+  taeDecodeMode?: 'preview_only' | 'fast_decode';
   t5xxlPath?: string;
   clipLPath?: string;
   clipGPath?: string;
@@ -557,6 +478,8 @@ export interface RonaSdStudioSnapshot {
   prompt?: string;
   promptPrefixId?: string;
   promptPrefixText?: string;
+  promptSuffixText?: string;
+  promptPrefixPresets?: Array<{ id: string; label: string; prefix: string }>;
   width: number;
   height: number;
   steps: number;
@@ -570,9 +493,17 @@ export interface RonaSdStudioSnapshot {
   vaeTileSize?: number;
   autoUpscale?: boolean;
   autoUpscaleScale?: 2 | 4;
+  hiresFixEnabled?: boolean;
+  hiresFixScale?: 1.5 | 2;
+  hiresFixDenoise?: number;
+  hiresFixSteps?: number;
+  hiresFixUpscaler?: string;
+  hiresUpscaleMode?: 'latent' | 'esrgan';
   hiresUpscalerModel?: string;
   hiresTileSize?: number;
   remoteUpscalers?: string[];
+  sageAttentionEnabled?: boolean;
+  sageAttentionMode?: string;
   negativePrompt: string;
   denoisingStrength: number;
   activeLoras: RonaLoraInput[];
@@ -589,6 +520,9 @@ export interface RonaSdStudioSnapshot {
   backendAccelerator?: string;
   vramBudgetMb?: number;
   vaeTiling?: string;
+  hasTae?: boolean;
+  taeAvailable?: boolean;
+  taeDecodeMode?: 'preview_only' | 'fast_decode';
   flashAttn?: string;
   offloadParamsToCpu?: string;
   keepClipOnCpu?: string;
@@ -596,6 +530,9 @@ export interface RonaSdStudioSnapshot {
   hexagonDevices?: string;
   detectedHtpDevices?: string[];
   hasHexagon?: boolean;
+  isDesktop?: boolean;
+  desktopImageTarget?: 'local_cuda' | 'mobile_node';
+  serverIntegrationEnabled?: boolean;
   /** `server` 백엔드 전용 필드 */
   serverBaseUrl?: string;
   serverSelectedModelId?: string;
@@ -608,6 +545,7 @@ export interface RonaSdStudioSnapshot {
   serverModels?: RonaServerModelsCatalog;
   serverStatus?: RonaServerStatusSnapshot;
   ontologyAdviceEnabled?: boolean;
+  sdPerModelSettings?: Record<string, Record<string, unknown>>;
   activeGeneration?: RonaBridgeImageGenerationSnapshot | null;
 }
 
@@ -633,6 +571,8 @@ export interface RonaBridgeImageGenerationSnapshot {
     model: string;
     backend: string;
     elapsedMs: number;
+    width?: number;
+    height?: number;
     galleryItemId?: string;
     timingSummary?: string;
   } | null;
@@ -1167,6 +1107,20 @@ export interface RonaModelHubHfFileItem {
   installed?: boolean;
 }
 
+export interface RonaModelHubVoiceModelItem {
+  id: string;
+  name: string;
+  target: 'pc' | 'android';
+  kind: string;
+  description?: string;
+  sizeHint?: string;
+  sizeBytes?: number;
+  recommended?: boolean;
+  installed: boolean;
+  running?: boolean;
+  path?: string;
+}
+
 export interface RonaModelHubStateSnapshot {
   isAndroid: boolean;
   hfTokenConfigured: boolean;
@@ -1174,6 +1128,8 @@ export interface RonaModelHubStateSnapshot {
   civitaiTokenConfigured?: boolean;
   autoQ4Enabled?: boolean;
   localModels: RonaModelHubLocalModelItem[];
+  voiceModels?: RonaModelHubVoiceModelItem[];
+  pcVoiceInstallStatus?: RonaVoiceInstallStatus | null;
   vaultFiles: Array<{
     id?: string;
     path: string;
@@ -1443,10 +1399,14 @@ export type RonaVoiceTtsProvider =
   | 'browser_web_speech';
 
 export type RonaElevenLabsModelChoice =
+  | 'eleven_v4'
+  | 'eleven_v4_turbo'
+  | 'eleven_v3'
+  | 'eleven_v3_conversational'
   | 'eleven_flash_v2_5'
-  | 'eleven_turbo_v2_5'
   | 'eleven_multilingual_v2'
-  | 'eleven_v3';
+  | 'eleven_turbo_v2_5'
+  | (string & {});
 
 export type RonaSpeechQuoteFilterChoice = 'none' | 'double' | 'single' | 'both';
 
@@ -1477,6 +1437,7 @@ export interface RonaVoiceRoutingConfig {
   quoteFilter: RonaSpeechQuoteFilterChoice;
   previewSampleText: string;
   autoPlayAssistantReplies: boolean;
+  minStreamCharsBeforeTts?: number;
   supertonicSpeakerId: number;
   supertonicSteps: number;
   externalCloneApiUrl: string;
@@ -1485,6 +1446,21 @@ export interface RonaVoiceRoutingConfig {
   elevenLabsVoiceId: string;
   elevenLabsVoiceName?: string;
   elevenLabsModelId: RonaElevenLabsModelChoice;
+  elevenLabsAudioTagsEnabled?: boolean;
+  elevenLabsStability?: number;
+  elevenLabsSimilarityBoost?: number;
+  elevenLabsStyle?: number;
+}
+
+export interface RonaElevenLabsModelInfo {
+  id: string;
+  name: string;
+  label: string;
+  description?: string;
+  supportsAudioTags: boolean;
+  voiceSettingsMode: 'v4' | 'v3' | 'v2';
+  languagesCount?: number;
+  isDynamic?: boolean;
 }
 
 export interface RonaElevenLabsAccountVoice {
@@ -1522,13 +1498,41 @@ export interface RonaVoiceInstallStatus {
   message?: string;
   error?: string;
   completedIds?: string[];
+  cancelled?: boolean;
+  finishedAt?: number | null;
 }
 
 export interface RonaVoiceStatusSnapshot {
   isNativeAndroid: boolean;
+  isDesktopApp?: boolean;
+  showSensitiveContent?: boolean;
   pcConfigured: boolean;
   pcAllowed: boolean;
   externalCloudIsolated: boolean;
+  pcServerBaseUrl?: string;
+  pcVoiceBankFolder?: string;
+  pcServerStatus?: {
+    version?: string;
+    state?: string;
+    stateLabel?: string;
+    gpu?: {
+      backend?: string;
+      deviceName?: string;
+      vramTotalMb?: number;
+      vramUsedMb?: number;
+      vramFreeMb?: number;
+      driverVersion?: string;
+    };
+    cuda?: {
+      source?: string;
+      version?: string;
+      path?: string;
+    };
+    cpu?: {
+      model?: string;
+      cores?: number;
+    };
+  } | null;
   pcAudioStatus?: Record<string, unknown> | null;
   pcInstallStatus?: RonaVoiceInstallStatus | null;
   androidDownload?: {
@@ -2034,11 +2038,6 @@ export interface RonaSdk {
     searchTags: (query: string, limit?: number) => Promise<RonaTagSuggestion[]>;
     testBackend: (backend?: string) => Promise<{ ok: boolean; message: string; models?: string[] }>;
   };
-  videos?: {
-    getCapabilities: () => Promise<RonaVideoCapabilitiesSnapshot>;
-    generate: (req: RonaVideoGenerateRequest) => Promise<RonaVideoGenerateResponse>;
-    cancel: () => Promise<void>;
-  };
   gallery: {
     list: (opts?: { limit?: number; offset?: number }) => Promise<RonaGalleryItem[]>;
     save: (input: RonaGallerySaveInput) => Promise<{ id: string; width: number; height: number }>;
@@ -2162,6 +2161,14 @@ export interface RonaSdk {
       deletedBytes?: number;
       error?: string;
     }>;
+    installVoiceModel?: (payload: {
+      target: 'pc' | 'android';
+      modelId: string;
+    }) => Promise<{ ok: boolean; accepted?: boolean; message?: string; error?: string; state?: RonaModelHubStateSnapshot }>;
+    deleteVoiceModel?: (payload: {
+      target: 'pc' | 'android';
+      modelId: string;
+    }) => Promise<{ ok: boolean; deleted?: boolean; freedBytes?: number; message?: string; error?: string; state?: RonaModelHubStateSnapshot }>;
     importExternalModelFile: (params?: {
       category?: 'llm' | 'checkpoints' | 'loras' | 'vae' | 'encoders' | 'upscalers';
       multiple?: boolean;
@@ -2225,15 +2232,45 @@ export interface RonaSdk {
     openSdModelConfig?: (opts?: {
       modelId?: string;
       isNew?: boolean;
+      isServerModel?: boolean;
+      serverModelName?: string;
+      serverModelCategory?: string;
     }) => Promise<RonaSdStudioSnapshot | null>;
     saveLoraMeta: (
       key: string,
       meta: RonaLoraMetadataEntry
     ) => Promise<void>;
     convertSdModel: (opts: {
-      modelPath: string;
+      modelPath?: string;
+      modelId?: string;
       weightType?: string;
-    }) => Promise<{ ok: boolean; outputPath: string; weightType: string }>;
+      deleteSource?: boolean;
+      overwrite?: boolean;
+      async?: boolean;
+      target?: 'local' | 'server';
+    }) => Promise<{
+      ok: boolean;
+      outputPath?: string;
+      outputModelId?: string;
+      outputDisplayName?: string;
+      outputFileName?: string;
+      weightType: string;
+      jobId?: string;
+      job?: Record<string, unknown>;
+    }>;
+    getSdConvertStatus?: (opts?: { jobId?: string; target?: 'local' | 'server' }) => Promise<{
+      ok: boolean;
+      sdCliReady: boolean;
+      busy: boolean;
+      active: Record<string, unknown> | null;
+      latest: Record<string, unknown> | null;
+      job: Record<string, unknown> | null;
+    }>;
+    cancelSdConvert?: (opts?: { jobId?: string; target?: 'local' | 'server' }) => Promise<{
+      ok: boolean;
+      cancelled: boolean;
+      job: Record<string, unknown> | null;
+    }>;
     stopSdEngine: () => Promise<void>;
     getSdLogs?: (opts?: { includeLogs?: boolean; maxLogLines?: number }) => Promise<RonaSdLogsSnapshot>;
     readLastSdLog?: () => Promise<RonaSdLastRunLog>;
@@ -2257,6 +2294,7 @@ export interface RonaSdk {
     listServerModels?: (opts?: { rescan?: boolean }) => Promise<RonaServerModelsCatalog>;
     getServerStatus?: () => Promise<RonaServerStatusSnapshot>;
     unloadServerEngine?: () => Promise<{ ok: boolean }>;
+    restartLocalServer?: () => Promise<{ ok: boolean; baseUrl?: string; error?: string }>;
   };
   fs: {
     pickAndPreviewMojibake: (opts: { sourceCharset: string }) => Promise<RonaMojibakeRepairResult>;
@@ -2454,11 +2492,24 @@ export interface RonaSdk {
       ids?: string[];
       modelId?: string;
     }) => Promise<{ ok: boolean; accepted?: boolean; status?: RonaVoiceInstallStatus; sherpaStatus?: RonaVoiceStatusSnapshot['sherpaStatus']; error?: string }>;
+    deleteModel?: (payload: {
+      target: 'pc' | 'android';
+      modelId: string;
+    }) => Promise<{
+      ok: boolean;
+      id?: string;
+      deleted?: boolean;
+      freedBytes?: number;
+      stoppedProcess?: boolean;
+      message?: string;
+      error?: string;
+    }>;
     cancelInstall: (payload?: { target?: 'pc' | 'android' }) => Promise<{ ok: boolean; status?: RonaVoiceInstallStatus | null }>;
     listVoiceBank: () => Promise<{
       pcReady: boolean;
       pcVoices: RonaVoiceBankEntry[];
       localVoices: RonaVoiceBankEntry[];
+      folderPath?: string;
     }>;
     importVoice: (payload: {
       name?: string;
@@ -2478,6 +2529,7 @@ export interface RonaSdk {
       error?: string;
     }>;
     deleteVoice: (voiceId: string | { voiceId: string; target?: 'local' | 'pc' | 'both' }) => Promise<{ ok: boolean; error?: string }>;
+    renameVoice?: (payload: { voiceId: string; name: string }) => Promise<{ ok: boolean; voiceId?: string; name?: string; error?: string }>;
     listElevenLabsVoices: (params?: {
       apiKey?: string;
       forceRefresh?: boolean;
@@ -2486,6 +2538,15 @@ export interface RonaSdk {
       voices: RonaElevenLabsAccountVoice[];
       totalCount?: number;
       cached?: boolean;
+      error?: string;
+    }>;
+    listElevenLabsModels?: (params?: {
+      apiKey?: string;
+      forceRefresh?: boolean;
+    }) => Promise<{
+      ok: boolean;
+      models: RonaElevenLabsModelInfo[];
+      source: 'api' | 'cache' | 'static';
       error?: string;
     }>;
     pullElevenLabs: (payload: {
@@ -2521,6 +2582,8 @@ export interface RonaSdk {
       localVoiceBlobId?: string;
       voiceBankId?: string;
       sampleUrl?: string;
+      emotionKey?: string;
+      emotionIntensity?: number;
     }) => Promise<{ ok: boolean; engineLabel?: string; audioDataUrl?: string; error?: string }>;
     stopSpeak: () => Promise<{ ok: boolean }>;
     listCharacters: () => Promise<RonaVoiceCharacterItem[]>;
@@ -2742,7 +2805,7 @@ export interface RonaSdk {
       message: string,
       opts?: { tone?: 'info' | 'success' | 'warning' | 'error'; durationMs?: number }
     ) => Promise<void>;
-    onThemeChange: (handler: (theme: RonaThemeMode) => void) => () => void;
+    onThemeChange: (handler: (theme: RonaThemeMode, palette?: 'arona' | 'plana') => void) => () => void;
     navigate: (target: RonaNavigationTarget) => Promise<void>;
     openMiniApp: (extensionId: string, launchPayload?: unknown) => Promise<boolean>;
     useBuiltinFallback: () => Promise<void>;

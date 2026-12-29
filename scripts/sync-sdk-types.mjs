@@ -24,15 +24,15 @@ const SOURCE_DTS = path.join(SDK_ROOT, 'rona-sdk.d.ts');
 
 const MOD_TARGETS = [
   'rona-mod-lana/src/rona-sdk.d.ts',
-  'rona-mod-media/src/rona-sdk.d.ts',
-  'rona-mod-encoding/src/rona-sdk.d.ts',
-  'rona-mod-game/src/rona-sdk.d.ts',
+  'rona-mod-voice-studio/src/rona-sdk.d.ts',
+  'rona-mod-model-hub/src/rona-sdk.d.ts',
+  'RONA-SDK/template/src/rona-sdk.d.ts',
 ];
 
 const HOST_TYPES_PATH = path.join(WORKSPACE_ROOT, 'RONA-AI/src/sdk/ronaSdkTypes.ts');
 
 const REQUIRED_NON_VIDEO_CONTRACTS = [
-  { name: 'RONA SDK v1.2.1 marker', pattern: /1\.2\.1/ },
+  { name: 'RONA SDK v1.5.1 marker', pattern: /1\.5\.1/ },
   { name: 'RonaImageGenerateRequest.flowShift', pattern: /\bflowShift\?:\s*number;/ },
   { name: 'RonaImageGenerateRequest.distilledGuidance', pattern: /\bdistilledGuidance\?:\s*number;/ },
   { name: 'RonaOntologyRecommendedPreset', pattern: /\binterface RonaOntologyRecommendedPreset\b/ },
@@ -121,9 +121,26 @@ function main() {
     for (const rel of MOD_TARGETS) {
       const targetPath = path.join(WORKSPACE_ROOT, rel);
       if (!fs.existsSync(targetPath)) continue;
-      // Preserve rona-mod-lana's video declarations untouched; sync video-free mods cleanly.
       if (rel.startsWith('rona-mod-lana/')) {
-        console.log(`[skip-sync] ${rel} (video-bearing module checked via --check)`);
+        // Keep rona-mod-lana's video type block intact while syncing non-video SDK types cleanly.
+        const curText = fs.readFileSync(targetPath, 'utf8');
+        const videoExtraMatch = curText.match(/export interface RonaVideoModelInstallState[\s\S]*?export interface RonaVideoInstallBundleResult[\s\S]*?\n\}/);
+        const videoApiMatch = curText.match(/installModelBundle\?:[\s\S]*?;/);
+        let merged = sourceText;
+        if (videoExtraMatch && !merged.includes('interface RonaVideoModelInstallState')) {
+          merged = merged.replace(
+            'export interface RonaVideoCapabilitiesSnapshot {',
+            `${videoExtraMatch[0]}\n\nexport interface RonaVideoCapabilitiesSnapshot {`
+          );
+        }
+        if (videoApiMatch && !merged.includes('installModelBundle?:')) {
+          merged = merged.replace(
+            '    cancel: () => Promise<void>;\n  };',
+            `    cancel: () => Promise<void>;\n    ${videoApiMatch[0]}\n  };`
+          );
+        }
+        fs.writeFileSync(targetPath, merged, 'utf8');
+        console.log(`[synced] ${rel} (SDK v1.5.1 declarations synced with video extensions preserved)`);
         continue;
       }
       fs.writeFileSync(targetPath, sourceNonVideo, 'utf8');

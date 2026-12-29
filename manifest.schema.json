@@ -101,7 +101,8 @@
         "workshop",
         "group_chat",
         "presets",
-        "device_sync"
+        "device_sync",
+        "asset_studio"
       ],
       "description": "Target module slot when mode is 'slot-override'."
     },
@@ -111,7 +112,7 @@
     },
     "minBridgeVersion": {
       "type": "string",
-      "default": "1.5.0",
+      "default": "1.5.1",
       "description": "Minimum required window.rona.bridgeVersion."
     },
     "permissions": {
@@ -122,6 +123,7 @@
         "enum": [
           "llm",
           "images",
+          "videos",
           "gallery",
           "memories",
           "memory",
@@ -145,8 +147,25 @@
           "rag",
           "group_chat",
           "presets",
-          "device_sync"
+          "device_sync",
+          "asset_studio"
         ]
+      }
+    },
+    "companionPackages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind"],
+        "additionalProperties": true,
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "type": "string", "enum": ["tag_data", "data", "engine", "bundle"] },
+          "label": { "type": "string" },
+          "downloadUrl": { "type": "string" },
+          "version": { "type": "string" },
+          "sizeBytes": { "type": "integer", "minimum": 0 }
+        }
       }
     },
     "providers": {

@@ -2,7 +2,7 @@
 
 **RONA**의 독립 OTA 모듈(`slot-override` · `workspace-tile` · `background`) 개발·빌드·배포를 위한 공식 TypeScript 선언, 매니페스트 스키마, 중앙 OTA 모듈 카탈로그 및 표준 스타터 템플릿 저장소입니다.
 
-> **RONA SDK Version**: `1.2.1` · **Host Bridge Version**: `1.2.0` (`window.rona.bridgeVersion`)
+> **RONA SDK Version**: `1.5.1` · **Host Bridge Version**: `1.5.1` (`window.rona.bridgeVersion`)
 
 ---
 
@@ -45,16 +45,17 @@
 // src/main.tsx (개발 모드 전용 모킹 예시)
 if (import.meta.env.DEV && !window.rona) {
   window.rona = {
-    version: '1.2.1',
-    bridgeVersion: '1.2.0',
+    version: '1.5.1',
+    bridgeVersion: '1.5.1',
     extensionId: 'my-dev-module',
     info: {
       get: async () => ({
         appName: 'RONA',
-        sdkVersion: '1.2.1',
-        bridgeVersion: '1.2.0',
+        sdkVersion: '1.5.1',
+        bridgeVersion: '1.5.1',
         platform: 'web',
         theme: 'light',
+        palette: 'arona',
         themeMode: 'light',
         language: 'ko',
         extensionId: 'my-dev-module',

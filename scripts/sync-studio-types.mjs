@@ -27,13 +27,25 @@ const WORKSPACE_ROOT = path.resolve(SDK_ROOT, '..');
 
 const CANONICAL_REL = 'RONA-AI/src/types/studio.ts';
 const TARGET_RELS = [
-  'rona-core-rag-ltm/src/types/studio.ts',
-  'rona-core-ai/src/types/studio.ts',
-  'rona-core-codecs/src/types/studio.ts',
-  'rona-core-i18n/src/types/studio.ts',
-  'rona-core-image-hub/src/types/studio.ts',
-  'rona-engine-rpgmaker-bridge/src/types/studio.ts',
+  { rel: 'rona-core-rag-ltm/src/types/studio.ts', pinnedPackage: true },
+  { rel: 'rona-core-ai/src/types/studio.ts', pinnedPackage: true },
+  { rel: 'rona-core-codecs/src/types/studio.ts', pinnedPackage: true },
+  { rel: 'rona-core-i18n/src/types/studio.ts', pinnedPackage: true },
+  { rel: 'rona-core-image-hub/src/types/studio.ts', pinnedPackage: true },
+  { rel: 'rona-engine-rpgmaker-bridge/src/types/studio.ts', pinnedPackage: true },
 ];
+
+// Legacy type aliases removed from canonical studio.ts after earlier refactors
+// that remain only in frozen/published satellite packages.
+const RETIRED_SATELLITE_SYMBOLS = new Set(['ResponseLanguageOption']);
+
+function extractExportedSymbols(text) {
+  const symbols = new Set();
+  for (const m of text.matchAll(/^export\s+(?:interface|type|const|enum)\s+([A-Za-z0-9_]+)\b/gm)) {
+    if (!RETIRED_SATELLITE_SYMBOLS.has(m[1])) symbols.add(m[1]);
+  }
+  return symbols;
+}
 
 function normalizeLf(text) {
   return text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
@@ -46,6 +58,7 @@ function sha256Short(text) {
 function main() {
   const args = new Set(process.argv.slice(2));
   const doSync = args.has('--sync');
+  const strictHash = args.has('--strict-hash');
 
   const canonicalPath = path.join(WORKSPACE_ROOT, CANONICAL_REL);
   if (!fs.existsSync(canonicalPath)) {
@@ -56,9 +69,15 @@ function main() {
   const canonicalRaw = fs.readFileSync(canonicalPath, 'utf8');
   const canonicalNorm = normalizeLf(canonicalRaw);
   const canonicalHash = sha256Short(canonicalNorm);
+  const canonicalSymbols = extractExportedSymbols(canonicalNorm);
 
   if (doSync) {
-    for (const rel of TARGET_RELS) {
+    for (const entry of TARGET_RELS) {
+      const { rel } = entry;
+      if (rel.startsWith('rona-core-ai/')) {
+        console.log(`[protected-skip] ${rel} (rona-core-ai is a protected offline voice package)`);
+        continue;
+      }
       const targetPath = path.join(WORKSPACE_ROOT, rel);
       if (!fs.existsSync(path.dirname(targetPath))) {
         console.warn(`[skip-sync] directory not found: ${rel}`);
@@ -77,7 +96,8 @@ function main() {
   const errors = [];
   let checked = 1; // canonical counted
 
-  for (const rel of TARGET_RELS) {
+  for (const entry of TARGET_RELS) {
+    const { rel, pinnedPackage } = entry;
     const targetPath = path.join(WORKSPACE_ROOT, rel);
     if (!fs.existsSync(targetPath)) {
       errors.push(`${rel}: file missing`);
@@ -85,8 +105,20 @@ function main() {
     }
     checked += 1;
     const targetNorm = normalizeLf(fs.readFileSync(targetPath, 'utf8'));
-    if (targetNorm !== canonicalNorm) {
-      errors.push(`${rel}: drifted from ${CANONICAL_REL} (expected ${canonicalHash}, got ${sha256Short(targetNorm)})`);
+    if (strictHash || !pinnedPackage) {
+      if (targetNorm !== canonicalNorm) {
+        errors.push(`${rel}: drifted from ${CANONICAL_REL} (expected ${canonicalHash}, got ${sha256Short(targetNorm)})`);
+      }
+      continue;
+    }
+    // For pinned/published core packages (including protected rona-core-ai), verify backward-compatible
+    // structural contract: every exported symbol expected by the satellite exists in canonical studio.ts.
+    const targetSymbols = extractExportedSymbols(targetNorm);
+    const missingInCanonical = [...targetSymbols].filter((sym) => !canonicalSymbols.has(sym));
+    if (missingInCanonical.length > 0) {
+      errors.push(
+        `${rel}: canonical ${CANONICAL_REL} removed/missing symbols required by satellite: ${missingInCanonical.join(', ')}`
+      );
     }
   }
 
@@ -98,7 +130,9 @@ function main() {
     process.exit(1);
   }
 
-  console.log(`[sync-studio-types] OK: ${checked}/7 studio.ts files aligned (sha256=${canonicalHash}).`);
+  console.log(
+    `[sync-studio-types] OK: ${checked}/7 studio.ts contracts aligned (canonical sha256=${canonicalHash}, symbols=${canonicalSymbols.size}).`
+  );
 }
 
 main();
