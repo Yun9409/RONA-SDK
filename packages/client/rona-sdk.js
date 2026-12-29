@@ -162,6 +162,12 @@ export function createVoiceClient(ronaInstance) {
     getRouting: () => invokeHostDomainMethod('voice', 'getRouting', [], null, ronaInstance),
     updateRouting: (patch) =>
       invokeHostDomainMethod('voice', 'updateRouting', [patch], patch || {}, ronaInstance),
+    getAndroidQwen3Status: () =>
+      invokeHostDomainMethod('voice', 'getAndroidQwen3Status', [], null, ronaInstance),
+    downloadAndroidQwen3Model: (payload) =>
+      invokeHostDomainMethod('voice', 'downloadAndroidQwen3Model', [payload], payload || {}, ronaInstance),
+    deleteAndroidQwen3Model: (payload) =>
+      invokeHostDomainMethod('voice', 'deleteAndroidQwen3Model', [payload], payload || {}, ronaInstance),
     designVoice: (payload) =>
       invokeHostDomainMethod('voice', 'designVoice', [payload], payload || {}, ronaInstance),
     synthesizeCustomVoice: (payload) =>
