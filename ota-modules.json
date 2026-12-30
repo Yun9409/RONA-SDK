@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-30T00:39:05Z",
+  "updatedAt": "2026-12-30T13:40:00Z",
   "modules": [
     {
       "id": "rona-mod-encoding",
@@ -73,25 +73,6 @@
       "sha256": "a325dd1f12e136cdd7799ff90f0d6a81d006883f41a0d609303c235d733330b0",
       "minBridgeVersion": "1.2.0",
       "updatedAt": "2026-12-27T12:53:20Z"
-    },
-    {
-      "id": "rona-mod-voice-studio",
-      "name": "보이스 스튜디오",
-      "tagline": "내 목소리 · 보이스 제작 · 외부 보이스",
-      "description": "모바일 온디바이스 및 PC VoxCPM2·Qwen3-TTS 목소리 복제·보이스 디자인·커스텀 보이스 제작과 내 보이스 보관함, 외부 보이스 연동을 한 화면에서 관리하는 보이스 스튜디오",
-      "icon": "mic",
-      "accent": "#0EA5E9",
-      "category": "voice",
-      "installKind": "miniapp",
-      "slot": "voice-studio",
-      "mode": "slot-override",
-      "repo": "Yun9409/rona-mod-voice-studio",
-      "latestVersion": "1.8.12",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-voice-studio/releases/download/v1.8.12/rona-mod-voice-studio-v1.8.12.zip",
-      "sizeBytes": 117934,
-      "sha256": "3c2345c8e8d6d055e1b26a67b75bd91d01f9e52a7e92972e6465ce960937bc90",
-      "minBridgeVersion": "1.5.1",
-      "updatedAt": "2026-12-30T00:39:05Z"
     },
     {
       "id": "rona-mod-aicore-lab",
