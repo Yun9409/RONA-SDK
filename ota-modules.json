@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-31T16:28:00Z",
+  "updatedAt": "2026-12-31T18:42:23Z",
   "modules": [
     {
       "id": "rona-mod-encoding",
@@ -95,20 +95,20 @@
     {
       "id": "rona-mod-agent-hub",
       "name": "에이전트",
-      "tagline": "맞춤 에이전트 · 스킬 스튜디오",
-      "description": "맞춤형 AI 에이전트 · 스킬 카드 · 프리셋 템플릿 · 가져오기/내보내기 및 즉시 테스트 스튜디오",
+      "tagline": "맞춤 에이전트 · 스킬 · 탐색 스튜디오",
+      "description": "맞춤형 AI 에이전트 · 스킬 카드 · prompts.chat 공개 프롬프트·스킬·봇 탐색 및 즉시 테스트 스튜디오",
       "icon": "bot",
       "accent": "#7C3AED",
       "category": "tools",
       "slot": "agent-hub",
       "mode": "slot-override",
       "repo": "Yun9409/rona-mod-agent-hub",
-      "latestVersion": "1.0.1",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-agent-hub/releases/download/v1.0.1/rona-mod-agent-hub-v1.0.1.zip",
-      "sizeBytes": 90086,
-      "sha256": "b9ec39e2de7f3301caf97e0189cc48abcecb3d681ee54cff0d1d9252c96c54ce",
+      "latestVersion": "1.0.2",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-agent-hub/releases/download/v1.0.2/rona-mod-agent-hub-v1.0.2.zip",
+      "sizeBytes": 96397,
+      "sha256": "0fedd31454b590bc9b4e788dd8556fc79a4dd11a9f86f02d7b4ad821429320ac",
       "minBridgeVersion": "1.3.0",
-      "updatedAt": "2026-12-27T22:01:39Z"
+      "updatedAt": "2026-12-31T18:42:23Z"
     },
     {
       "id": "rona-mod-webui-studio",
