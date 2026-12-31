@@ -148,7 +148,8 @@
           "group_chat",
           "presets",
           "device_sync",
-          "asset_studio"
+          "asset_studio",
+          "net.proxy"
         ]
       }
     },
