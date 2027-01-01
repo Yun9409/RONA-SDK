@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2027-01-01T19:50:00Z",
+  "updatedAt": "2027-01-01T19:57:00Z",
   "modules": [
     {
       "id": "rona-mod-encoding",
@@ -162,9 +162,9 @@
       "latestVersion": "1.3.9",
       "downloadUrl": "https://github.com/Yun9409/rona-mod-companion/releases/download/v1.3.9/rona-mod-companion-v1.3.9.zip",
       "sizeBytes": 435535,
-      "sha256": "e78a042376fb36bab0f4778f54d9398412baf55d5ebfafdcdd6c7bcfe1b14238",
+      "sha256": "2ab6bf282f63691df351ce2f446033e59e005ab6d1aa368c6dcff8cb1971acf4",
       "minBridgeVersion": "1.5.1",
-      "updatedAt": "2027-01-01T19:50:00Z"
+      "updatedAt": "2027-01-01T19:57:00Z"
     }
   ]
 }
