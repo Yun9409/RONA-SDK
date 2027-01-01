@@ -24,8 +24,6 @@ const SOURCE_DTS = path.join(SDK_ROOT, 'rona-sdk.d.ts');
 
 const MOD_TARGETS = [
   'rona-mod-lana/src/rona-sdk.d.ts',
-  'rona-mod-voice-studio/src/rona-sdk.d.ts',
-  'rona-mod-model-hub/src/rona-sdk.d.ts',
   'RONA-SDK/template/src/rona-sdk.d.ts',
 ];
 
