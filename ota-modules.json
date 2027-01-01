@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2027-01-01T09:25:34Z",
+  "updatedAt": "2027-01-01T09:55:00Z",
   "modules": [
     {
       "id": "rona-mod-encoding",
@@ -152,19 +152,19 @@
       "id": "rona-mod-companion",
       "name": "동반자",
       "tagline": "아바타 · 비주얼 노벨 말풍선 스테이지",
-      "description": "정적 표정 세트와 Live2D 아바타를 등록해 말풍선 스테이지로 대화하는 동반자 미니앱",
+      "description": "정적 표정 세트 · Live2D · Spine · VRM 아바타를 등록해 말풍선 스테이지로 대화하는 동반자 미니앱",
       "icon": "message-circle-heart",
       "accent": "#29B6F6",
       "category": "entertainment",
       "installKind": "miniapp",
       "mode": "workspace-tile",
       "repo": "Yun9409/rona-mod-companion",
-      "latestVersion": "1.1.0",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-companion/releases/download/v1.1.0/rona-mod-companion-v1.1.0.zip",
-      "sizeBytes": 133499,
-      "sha256": "f062630d395060592c0ac490bb0931cfc299af3b176e8fdd8c62032689ffe237",
+      "latestVersion": "1.2.0",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-companion/releases/download/v1.2.0/rona-mod-companion-v1.2.0.zip",
+      "sizeBytes": 365416,
+      "sha256": "7efa83151df8f251fe6fdc485c06fcd4b6791d78b71b9f19fbabfa9fc091aea0",
       "minBridgeVersion": "1.5.1",
-      "updatedAt": "2027-01-01T09:25:34Z"
+      "updatedAt": "2027-01-01T09:55:00Z"
     }
   ]
 }
