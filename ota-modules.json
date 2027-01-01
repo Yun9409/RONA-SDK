@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2027-01-01T08:33:08Z",
+  "updatedAt": "2027-01-01T09:25:34Z",
   "modules": [
     {
       "id": "rona-mod-encoding",
@@ -157,15 +157,14 @@
       "accent": "#29B6F6",
       "category": "entertainment",
       "installKind": "miniapp",
-      "slot": null,
       "mode": "workspace-tile",
       "repo": "Yun9409/rona-mod-companion",
-      "latestVersion": "1.0.0",
-      "downloadUrl": "https://github.com/Yun9409/rona-mod-companion/releases/download/v1.0.0/rona-mod-companion-v1.0.0.zip",
-      "sizeBytes": 126894,
-      "sha256": "5a3293c3fd6b8e0632eabbf57ecdb7b260c88302fd91cc1aaef647bbab6a423d",
+      "latestVersion": "1.1.0",
+      "downloadUrl": "https://github.com/Yun9409/rona-mod-companion/releases/download/v1.1.0/rona-mod-companion-v1.1.0.zip",
+      "sizeBytes": 133499,
+      "sha256": "f062630d395060592c0ac490bb0931cfc299af3b176e8fdd8c62032689ffe237",
       "minBridgeVersion": "1.5.1",
-      "updatedAt": "2027-01-01T08:33:08Z"
+      "updatedAt": "2027-01-01T09:25:34Z"
     }
   ]
 }
